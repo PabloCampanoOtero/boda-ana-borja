@@ -878,7 +878,7 @@
     // Sustituye las imágenes o cambia estas rutas, y pega la URL /exec del Apps Script.
     const IMAGEN_PORTADA = "imagen1-portada.jpg";
     const IMAGEN_AVATAR = "imagen-avatar.jpg";
-    const IMAGEN_PLANNING = "imagen2-planning.jpg";
+    const IMAGEN_PLANNING = "";
     const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwjccdWkKus_vk33AZwBRihxUs9nILQqN1HSn9cQGL87gxdtadLLxxZztKrf_FO6Uk8cg/exec";
 
     // Dirección pública de Bodegas Laureatus, en Meis. Cámbiala si hace falta.
@@ -1369,8 +1369,8 @@
       return `
         <section class="final screen">
           ${bannerHTML()}
-          <button type="button" class="frame final-frame" data-action="planning" aria-label="Ampliar planning">
-            <img src="${e(IMAGEN_PLANNING)}" alt="Planning de la boda" data-fallback>
+          <button type="button" class="frame final-frame${IMAGEN_PLANNING ? "" : " is-fallback"}" data-action="planning" aria-label="Ampliar planning">
+            ${IMAGEN_PLANNING ? `<img src="${e(IMAGEN_PLANNING)}" alt="Planning de la boda" data-fallback>` : ""}
             <span class="fallback"><span class="mono">Planning</span></span>
           </button>
           <p class="eyebrow">${e(EVENTO.lugar)}</p>
@@ -1859,7 +1859,6 @@
     }
 
     // text/plain + no-cors evita el preflight que Apps Script no contesta.
-    // Prueba local opcional: window.__webhookOverride = "https://ejemplo.test/rsvp"
     async function deliver(payload) {
       const url = configuredWebhook();
       if (!url) {
@@ -1916,8 +1915,8 @@
                 <h2 id="dlg-title">Planning</h2>
                 <button type="button" data-dismiss data-initial-focus>Cerrar</button>
               </div>
-              <div class="frame planning-frame">
-                <img src="${e(IMAGEN_PLANNING)}" alt="Planning de la boda" data-fallback>
+              <div class="frame planning-frame${IMAGEN_PLANNING ? "" : " is-fallback"}">
+                ${IMAGEN_PLANNING ? `<img src="${e(IMAGEN_PLANNING)}" alt="Planning de la boda" data-fallback>` : ""}
                 <div class="fallback">
                   <p class="mono">Brindis a la vista</p>
                   <p>El planning de la boda aún está en la barrica, pero os dejamos ver los horarios orientativos</p>
