@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#FBF8F1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Confirma tu asistencia a la boda de Ana y Borja. 18 de septiembre de 2027 · Finca Laureatus.">
+  <meta property="og:title" content="Ana y Borja">
+  <meta property="og:description" content="18 de septiembre de 2027 · Finca Laureatus. Confirma tu asistencia.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <!-- Cuando publiques, puedes poner aquí la URL absoluta de la portada para la vista previa de WhatsApp. -->
+  <meta property="og:image" content="imagen1-portada.jpg">
+  <title>Ana y Borja · 18 de septiembre de 2027</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23FAF8F5' width='64' height='64' rx='12'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia' font-size='20' fill='%233E4A2C'%3EA%26B%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!--
+    ANTES DE PUBLICAR
+    1. Sustituye imagen1-portada.jpg por la foto real de portada (mismo nombre, junto a este archivo).
+    2. Sustituye imagen2-planning.jpg por la imagen del planning.
+    3. Pega la URL /exec de Google Apps Script en WEBHOOK_URL, al inicio del script.
+    4. Revisa HORARIO y EVENTO (horas y dirección).
+    Si faltan las imágenes, la página enseña un monograma de reserva.
+    El código de la hoja de cálculo está en el comentario del final de este archivo.
+  -->
+  <style>
+    :root {
+      --ivory: #FBF8F1;
+      --paper: #FFFCF6;
+      --ink: #16323A;
+      --muted: #3E5C66;
+      --line: #E6D7C6;
+      --olive: #3A6B49;
+      --olive-deep: #1B5E7A;
+      --olive-soft: #E4F2EA;
+      --terra: #DC6D53;
+      --terra-deep: #C2543E;
+      --terra-soft: #FDE4DC;
+      --gold: #DFA844;
+      --sea: #2C8299;
+      --serif: "Playfair Display", Georgia, "Iowan Old Style", Palatino, serif;
+      --sans: "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif;
+      --shadow: 0 10px 30px rgba(62, 48, 36, 0.07);
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 18.5px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+    }
+    @media (min-width: 560px) {
+      body { background: #E7F3F4; }
+    }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--olive-deep);
+      outline-offset: 2px;
+    }
+    img { max-width: 100%; }
+    .app {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(480px, 100%);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 0% -10%, rgba(44, 130, 153, 0.16), transparent 46%),
+        radial-gradient(ellipse at 110% 0%, rgba(223, 168, 68, 0.18), transparent 42%),
+        var(--ivory);
+      overflow: hidden;
+    }
+    @media (min-width: 560px) {
+      .app { box-shadow: 0 0 0 1px rgba(42, 38, 34, 0.05), 0 18px 50px rgba(62, 48, 36, 0.08); }
+    }
+    .topbar {
+      position: relative;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 6px 8px 4px;
+      padding-top: calc(4px + env(safe-area-inset-top));
+      background: rgba(251, 248, 241, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(27, 94, 122, 0.08);
+      z-index: 5;
+      overflow: hidden;
+    }
+    .header-wave {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 10px;
+      pointer-events: none;
+    }
+    .header-left, .header-right { display: flex; align-items: center; min-width: 0; }
+    .topbar button {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 8px 8px;
+      white-space: nowrap;
+    }
+    .topbar button:active { color: var(--ink); }
+    .couple-slot {
+      width: 40px;
+      height: 40px;
+      margin-left: 8px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border: 2px solid #DFA844;
+      box-shadow: 0 0 0 2px #1B5E7A;
+      background: linear-gradient(160deg, #2C8299, #1B5E7A);
+    }
+    .couple-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .couple-mono {
+      display: none;
+      color: #FBF8F1;
+      font-family: "Cormorant Garamond", "Playfair Display", Palatino, serif;
+      font-size: 16.5px;
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+    .couple-slot.is-fallback .couple-mono { display: block; }
+    .avatar.couple-slot {
+      width: 32px;
+      height: 32px;
+      margin: 0;
+      border-width: 1.5px;
+      box-shadow: 0 0 0 1.5px #1B5E7A;
+    }
+    .avatar.couple-slot .couple-mono { font-size: 13px; }
+    #stage { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .screen { animation: rise 0.45s ease; }
+    .cover, .final, .bye { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .cover { display: flex; flex-direction: column; }
+    .hero {
+      margin: 10px 16px 0;
+      height: clamp(210px, 34dvh, 320px);
+      border-radius: 26px;
+      overflow: hidden;
+      position: relative;
+      background: #E7EDE0;
+      flex: none;
+    }
+    .hero img, .final-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero img { object-position: center 38%; }
+    .frame .fallback { display: none; }
+    .frame.is-fallback .fallback {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      height: 100%;
+      padding: 16px;
+    }
+    .hero.is-fallback, .final-frame.is-fallback, .planning-frame.is-fallback {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 252, 248, 0.9), transparent 46%),
+        linear-gradient(165deg, #E7EDE0, #FAF8F5 48%, #F6E6DF);
+    }
+    .mono {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 46px;
+      color: var(--olive-deep);
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+    .mono em { font-style: italic; color: var(--terra); padding: 0 4px; }
+    .fallback .eyebrow { margin-top: 8px; }
+    .cover-copy { text-align: center; padding: 22px 22px 0; }
+    .cover-copy h1, .final h1, .bye h1, .dialog h2, .sheet-bar h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .cover-copy h1 {
+      font-size: 50px;
+      line-height: 0.95;
+      margin: 0;
+    }
+    .subtitle { margin: 12px 0 0; color: var(--muted); font-size: 17px; }
+    .rule { width: 46px; height: 1px; background: var(--gold); border: 0; margin: 14px auto 0; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 18px;
+      text-decoration: none;
+      transition: transform 0.18s cubic-bezier(0.2, 1.5, 0.4, 1), background 0.12s ease;
+    }
+    .btn:active { transform: scale(0.92); }
+    .btn:disabled { opacity: 0.55; }
+    .btn.solid { background: var(--olive-deep); color: white; border-color: var(--olive-deep); }
+    .btn.solid:active { background: #2c3420; }
+    .btn.line { background: white; color: var(--ink); border-color: var(--line); }
+    .btn.line.is-selected { background: var(--olive-soft); border-color: var(--olive-deep); color: var(--olive-deep); }
+    .btn.pill { border-radius: 999px; margin-top: 16px; background: transparent; border-color: var(--olive); color: var(--olive-deep); padding-inline: 18px; }
+    .btn.danger { color: var(--terra-deep); border-color: #E4C4B8; background: white; }
+    .ask {
+      margin: 18px 16px calc(16px + env(safe-area-inset-bottom));
+      margin-top: auto;
+      background: white;
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .ask p {
+      margin: 0 0 12px;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 27px;
+    }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stack-btns, .dock, .dock form, .stack, .panel { display: grid; gap: 8px; }
+    .ask .btn, .dock .btn, .note-card .btn, .panel .btn, .dialog .btn { width: 100%; }
+    .chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .log {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 16px 8px;
+    }
+    .log .msg:last-child { animation: pop 0.48s cubic-bezier(0.2, 1.35, 0.35, 1); }
+    .msg { display: flex; gap: 8px; align-items: flex-end; }
+    .msg.me { justify-content: flex-end; }
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex: none;
+      display: grid;
+      place-items: center;
+      background: var(--olive-soft);
+      color: var(--olive-deep);
+      font-family: var(--serif);
+      font-size: 15.5px;
+    }
+    .bubble {
+      max-width: min(84%, 340px);
+      padding: 11px 13px;
+      line-height: 1.45;
+      font-size: 18px;
+      overflow-wrap: break-word;
+    }
+    .msg.bot .bubble {
+      background: white;
+      border-radius: 4px 18px 18px 18px;
+      box-shadow: 0 8px 24px rgba(62, 48, 36, 0.06);
+    }
+    .msg.me .bubble {
+      background: #DC6D53;
+      color: white;
+      border-radius: 18px 18px 4px 18px;
+    }
+    .bubble strong { font-weight: 600; }
+    .is-typing { color: var(--muted); font-style: italic; min-width: 132px; }
+    .dots { display: inline-flex; gap: 3px; margin-left: 5px; vertical-align: middle; }
+    .dots i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      display: block;
+      animation: blink 1.15s infinite;
+    }
+    .dots i:nth-child(2) { animation-delay: 0.15s; }
+    .dots i:nth-child(3) { animation-delay: 0.3s; }
+    .dock {
+      flex: none;
+      max-height: 58%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(250, 248, 245, 1) 72%, rgba(250, 248, 245, 0.92));
+      border-top: 1px solid rgba(42, 38, 34, 0.06);
+      animation: rise 0.35s ease;
+    }
+    .field {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 18.5px;
+      min-height: 48px;
+    }
+    .lbl { font-size: 15.5px; font-weight: 600; color: var(--muted); }
+    .error { color: var(--terra-deep); font-size: 16px; margin: 0; }
+    .hint { color: var(--muted); font-size: 16px; margin: 0; }
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      margin-top: 2px;
+    }
+    .people { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .people li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--ivory);
+      border-radius: 12px;
+      padding: 6px 6px 6px 12px;
+    }
+    .people button {
+      background: transparent;
+      border: 0;
+      color: var(--terra-deep);
+      font-weight: 600;
+      font-size: 15.5px;
+      min-height: 40px;
+      padding: 8px 10px;
+    }
+    .note-card {
+      background: var(--olive-soft);
+      color: var(--olive-deep);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .note-card p { margin: 0 0 12px; font-size: 18px; }
+    .final, .bye { padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); }
+    .final-frame {
+      width: 100%;
+      height: 210px;
+      border: 0;
+      padding: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #E7EDE0;
+      display: block;
+      position: relative;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+    .final-frame img { height: 210px; object-position: center top; }
+    .eyebrow {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 16px 0 6px;
+    }
+    .final h1 { font-size: 40px; line-height: 1.05; margin: 0; }
+    .lede { color: var(--muted); margin: 8px 0 0; }
+    .meta { margin: 14px 0 0; display: grid; gap: 2px; }
+    .meta strong { font-weight: 600; }
+    .meta span, .where { color: var(--muted); }
+    .meta a { color: var(--olive-deep); font-weight: 600; }
+    .schedule { list-style: none; margin: 8px 0 0; padding: 0; }
+    .slot { display: grid; grid-template-columns: 58px 16px 1fr; gap: 8px; min-height: 54px; }
+    .hora {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--olive-deep);
+      text-align: right;
+      padding-top: 1px;
+    }
+    .rail { display: flex; flex-direction: column; align-items: center; }
+    .rail i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--terra);
+      box-shadow: 0 0 0 4px var(--terra-soft);
+      margin-top: 4px;
+      flex: none;
+    }
+    .rail b { width: 1px; flex: 1; background: var(--line); margin-top: 4px; }
+    .what strong { display: block; font-size: 18px; }
+    .what em { display: block; font-style: normal; color: var(--muted); font-size: 16px; margin-top: 2px; }
+    .notes { display: grid; gap: 8px; margin-top: 16px; }
+    .notes p {
+      margin: 0;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 17px;
+    }
+    .sign { font-family: var(--serif); font-style: italic; font-size: 23px; margin: 18px 0 0; }
+    .sign.end { text-align: center; color: var(--olive-deep); }
+    .bye {
+      display: flex;
+      flex-direction: column;
+      justify-content: safe center;
+      text-align: center;
+      gap: 8px;
+    }
+    .bye h1 { font-size: 44px; margin: 6px 0; }
+    .bye p { margin: 0; color: var(--muted); font-size: 20px; }
+    .bye .sign { color: var(--ink); }
+    .banner {
+      background: var(--terra-soft);
+      color: var(--terra-deep);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 17px;
+      text-align: left;
+    }
+    .banner button {
+      margin-top: 8px;
+      background: white;
+      border: 0;
+      border-radius: 999px;
+      min-height: 40px;
+      padding: 8px 14px;
+      font-weight: 700;
+      color: var(--terra-deep);
+    }
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(42, 38, 34, 0.48);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .backdrop.center { align-items: center; padding: 22px; }
+    .sheet {
+      width: min(480px, 100%);
+      max-height: min(92dvh, 920px);
+      overflow: auto;
+      background: var(--ivory);
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -12px 40px rgba(42, 38, 34, 0.18);
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+    .grabber { width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: 8px auto 0; }
+    .sheet-bar {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 8px 8px 16px;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(12px);
+      z-index: 1;
+    }
+    .sheet-bar h2 { font-size: 29px; margin: 0; }
+    .sheet-bar button {
+      background: none;
+      border: 0;
+      color: var(--olive-deep);
+      font-weight: 700;
+      min-height: 44px;
+      padding: 8px 12px;
+    }
+    .planning-frame { position: relative; margin: 0 14px 16px; border-radius: 16px; overflow: hidden; background: #E7EDE0; }
+    .planning-frame img { width: 100%; height: auto; display: block; }
+    .planning-frame .fallback { padding: 12px 8px 4px; }
+    .dialog {
+      width: min(360px, 100%);
+      background: var(--paper);
+      border-radius: 24px;
+      padding: 26px 20px 18px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(42, 38, 34, 0.24);
+    }
+    .dialog h2 { font-size: 33px; line-height: 1.15; margin: 8px 0; }
+    .dialog p { margin: 0 0 14px; color: var(--muted); }
+    .dialog.warn { animation: rise 0.35s ease, shake 0.42s ease; }
+    .seal {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 29px;
+    }
+    .seal.ok { background: var(--olive-soft); color: var(--olive-deep); }
+    .seal.warn { background: var(--terra-soft); color: var(--terra-deep); }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .noscript { padding: 32px 20px; text-align: center; }
+
+    /* Portada: invitación botánica, piedra y olivo. El chat no usa estas reglas. */
+    .app.is-cover {
+      background-color: #FBF8F1;
+      background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.28 0 0 0 0 0.36 0 0 0 0.12 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+        radial-gradient(ellipse at 12% -10%, rgba(44, 130, 153, 0.2), transparent 48%),
+        radial-gradient(ellipse at 100% 0%, rgba(223, 168, 68, 0.22), transparent 42%);
+      background-size: 160px 160px, 100% 100%, 100% 100%;
+    }
+    .app.is-cover .topbar {
+      background: rgba(251, 248, 241, 0.78);
+      border-bottom-color: transparent;
+    }
+    .app.is-cover .topbar button { color: #1B5E7A; }
+    .cover {
+      position: relative;
+      background: transparent;
+      padding: 4px 14px 12px;
+      overflow: hidden;
+    }
+    .invite {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      border: 1px solid #D6CFC2;
+      border-radius: 22px;
+      padding: 12px 16px 14px;
+      background:
+        linear-gradient(180deg, rgba(255, 252, 247, 0.55), rgba(237, 232, 223, 0.35));
+      box-shadow: inset 0 0 0 4px rgba(244, 241, 234, 0.65);
+    }
+    .vine, .sprig { display: block; pointer-events: none; }
+    .vine {
+      position: absolute;
+      width: 72px;
+      height: 104px;
+      opacity: 0.92;
+    }
+    .vine.tl { top: 8px; left: 6px; }
+    .vine.tr { top: 8px; right: 6px; transform: scaleX(-1); }
+    .vine.bl { bottom: 8px; left: 6px; transform: scaleY(-1); }
+    .vine.br { bottom: 8px; right: 6px; transform: scale(-1); }
+    .crest {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      z-index: 1;
+    }
+    .sprig { width: 96px; height: 34px; }
+    .sprig.flip { transform: scaleX(-1); }
+    .crest-kicker {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #7D8C6F;
+      white-space: nowrap;
+    }
+    .cover .mat {
+      width: 100%;
+      max-width: 332px;
+      height: auto;
+      flex: none;
+      padding: 7px;
+      border: 1px solid #D6CFC2;
+      border-radius: 130px 130px 16px 16px;
+      background: #EDE8DF;
+      box-shadow: 0 16px 32px rgba(47, 58, 40, 0.08);
+      z-index: 1;
+    }
+    /* Pantallas bajas: la foto se reduce un poco para que quepan los botones. */
+    @media (max-height: 720px) {
+      .cover .mat { max-width: 268px; }
+    }
+    .cover .hero {
+      margin: 0;
+      height: auto;
+      aspect-ratio: 316 / 254;
+      border-radius: 120px 120px 10px 10px;
+      background: #E4DDD0;
+      box-shadow: inset 0 0 0 1px rgba(214, 207, 194, 0.9);
+    }
+    .cover .hero.is-fallback {
+      background:
+        radial-gradient(circle at 50% 30%, rgba(255, 252, 247, 0.9), transparent 46%),
+        linear-gradient(180deg, #E7EDE0, #EDE8DF 70%);
+    }
+    .cover .fallback .mono {
+      font-family: "Cormorant Garamond", "Playfair Display", Palatino, serif;
+      font-size: 44px;
+      color: #1B5E7A;
+    }
+    .cover .fallback .mono em { color: #7D8C6F; font-style: italic; }
+    .fallback-place {
+      margin: 2px 0 0;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 600;
+      color: #7D8C6F;
+    }
+    .cover-copy {
+      text-align: center;
+      padding: 0;
+      z-index: 1;
+      width: 100%;
+    }
+    .cover-copy h1 {
+      font-family: "Cormorant Garamond", "Playfair Display", Palatino, "Times New Roman", serif;
+      font-weight: 500;
+      font-size: 56px;
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+      color: #1B5E7A;
+      margin: 0;
+    }
+    .lockup { margin-top: 8px; }
+    .lockup .date, .lockup .venue {
+      margin: 0;
+      color: #3D4A35;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+    }
+    .lockup .venue {
+      font-family: "Cormorant Garamond", Palatino, serif;
+      font-style: italic;
+      font-size: 21px;
+      letter-spacing: 0.02em;
+      color: #1B5E7A;
+    }
+    .divider {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0;
+    }
+    .divider svg { width: 112px; height: 38px; }
+    .cover .planning {
+      margin-top: 10px;
+      min-width: 158px;
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid #D6CFC2;
+      background: rgba(237, 232, 223, 0.65);
+      color: #3D4A35;
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .cover .ask {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      z-index: 1;
+    }
+    .cover .ask p {
+      margin: 0 0 8px;
+      font-family: "Cormorant Garamond", "Playfair Display", Palatino, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 29px;
+      color: #1B5E7A;
+    }
+    .cover .ask .btn { border-radius: 999px; min-height: 48px; letter-spacing: 0.04em; }
+    .cover .ask .btn.solid {
+      background: #1B5E7A;
+      color: #FBF8F1;
+      border-color: #1B5E7A;
+      box-shadow: 0 8px 18px rgba(27, 94, 122, 0.22);
+    }
+    .cover .ask .btn.solid:active { background: #2C8299; }
+    .cover .ask .btn.line {
+      background: #FBF8F1;
+      color: #DC6D53;
+      border-color: #E7B2A6;
+    }
+    .sea-line { width: 70%; height: 16px; z-index: 1; }
+    .sea-line svg { width: 100%; height: 16px; display: block; }
+    .cover .crest,
+    .cover .mat,
+    .cover .cover-copy,
+    .cover .ask {
+      animation: invite-in 0.75s ease both;
+    }
+    .cover .mat { animation-delay: 0.08s; }
+    .cover .cover-copy { animation-delay: 0.16s; }
+    .cover .ask { animation-delay: 0.24s; }
+    @keyframes invite-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    ::selection { background: #E7EDE0; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes pop {
+      0% { opacity: 0; transform: translateY(12px) scale(0.94); }
+      58% { opacity: 1; transform: translateY(-3px) scale(1.03); }
+      100% { opacity: 1; transform: none; }
+    }
+    @keyframes blink {
+      0%, 80%, 100% { opacity: 0.25; }
+      40% { opacity: 1; }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-2px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="header-left">
+        <button type="button" id="btn-back">← Volver</button>
+        <span class="couple-slot" id="brand">
+          <img alt="Ana y Borja" data-couple>
+          <span class="couple-mono">A&amp;B</span>
+        </span>
+      </div>
+      <div class="header-right">
+        <button type="button" id="btn-planning">Ver planning</button>
+        <button type="button" id="btn-reset">Reiniciar</button>
+      </div>
+      <svg class="header-wave" viewBox="0 0 390 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9Q24 1 48 9t48 0 48 0 48 0 48 0 48 0 48 0V14H0Z" fill="#2C8299" opacity=".35"/></svg>
+    </header>
+    <main id="stage"></main>
+  </div>
+  <div id="modal-root"></div>
+  <p id="live" class="sr-only" aria-live="polite"></p>
+  <noscript><p class="noscript">Activa JavaScript para confirmar tu asistencia.</p></noscript>
+  <script>
+    "use strict";
+
+    // Sustituye las imágenes o cambia estas rutas, y pega la URL /exec del Apps Script.
+    const IMAGEN_PORTADA = "imagen1-portada.jpg";
+    const IMAGEN_AVATAR = "imagen-avatar.jpg";
+    const IMAGEN_PLANNING = "imagen2-planning.jpg";
+    const WEBHOOK_URL = "";
+
+    // Dirección pública de Bodegas Laureatus, en Meis. Cámbiala si hace falta.
+    const EVENTO = {
+      nombres: "Ana y Borja",
+      fecha: "18 de septiembre de 2027",
+      fechaLarga: "Sábado, 18 de septiembre de 2027",
+      lugar: "Finca Laureatus",
+      direccion: "Saramagoso 13, Meis (Pontevedra)",
+      maps: "https://www.google.com/maps/search/?api=1&query=Bodegas+Laureatus%2C+Saramagoso+13%2C+Meis"
+    };
+
+    // Cámbialo por el horario real antes de enviar el enlace.
+    // Si cambias las horas, sustituye también imagen2-planning.jpg.
+    const HORARIO = [
+      { hora: "12:45", titulo: "Llegada", detalle: "Os recibimos en la finca." },
+      { hora: "13:00", titulo: "Ceremonia", detalle: "Entre los viñedos." },
+      { hora: "14:00", titulo: "Aperitivo", detalle: "Brindis al aire libre." },
+      { hora: "16:00", titulo: "Comida", detalle: "Comida y sobremesa." },
+      { hora: "19:30", titulo: "Baile", detalle: "Pista abierta hasta el final." }
+    ];
+
+    const BUS_QUESTION = "Habrá buses desde Ribadumia-Cambados y desde Santiago. ¿Necesitáis transporte?";
+    const BUS_OPTIONS = ["Bus desde Santiago", "Bus desde Cambados-Ribadumia", "No necesito bus"];
+
+    const STORAGE_KEY = "ana-borja-rsvp-v1";
+    const TYPING_MS = 900;
+    const MAX_COMPANIONS = 10;
+    const STEPS = ["cover", "no-name", "no-thanks", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "final"];
+    const ORDER = ["q2", "q3", "q4", "q5", "q6", "q7", "q8"];
+    const CHAT_STEPS = new Set(["no-name", "q2", "q3", "q4", "q5", "q6", "q7", "q8"]);
+
+    const QUESTIONS = {
+      q2: {
+        html: () => "¿Cuál es tu nombre?",
+        answer: () => state.answers.nombrePrincipal.trim()
+      },
+      q3: {
+        html: () => `¡<strong>${e(state.answers.nombrePrincipal.trim())}</strong>, el Albariño ya cuenta contigo! ¿Respondes solo por ti o vienes con familia/acompañante?`,
+        answer: () => (state.answers.modo === "solo"
+          ? "Solo"
+          : "Con " + joinNames(state.answers.acompanantes.map((c) => c.nombre)))
+      },
+      q4: {
+        html: () => "¿Necesitas alojamiento?",
+        answer: () => (state.answers.alojamiento ? "Sí" : "No")
+      },
+      q5: {
+        html: () => BUS_QUESTION,
+        answer: () => state.answers.bus || ""
+      },
+      q6: {
+        html: () => "El percebe no perdona. ¿Alguna alergia o intolerancia?",
+        answer: () => allergyAnswer()
+      },
+      q7: {
+        html: () => "¿Lo darás todo en la pista de baile?",
+        answer: () => state.answers.pista || ""
+      },
+      q8: {
+        html: () => "¿Quién llorará más? Te esperamos con ilusión.",
+        answer: () => state.answers.llora || ""
+      }
+    };
+
+    let state = coerce(loadState());
+    let modal = null;
+    let typing = false;
+    let sending = false;
+    let formError = "";
+    let renderStep = null;
+    let typingTimer = null;
+    let webhookWarned = false;
+
+    const stage = document.getElementById("stage");
+    const modalRoot = document.getElementById("modal-root");
+
+    function uid() {
+      try {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      } catch (err) { /* file:// u origen no seguro */ }
+      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (ch) => {
+        const r = Math.random() * 16 | 0;
+        const v = ch === "x" ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+
+    function e(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function joinNames(names) {
+      const list = names.filter(Boolean);
+      if (list.length === 0) return "";
+      if (list.length === 1) return list[0];
+      if (list.length === 2) return list[0] + " y " + list[1];
+      return list.slice(0, -1).join(", ") + " y " + list[list.length - 1];
+    }
+
+    function normalizeBus(value) {
+      if (BUS_OPTIONS.includes(value)) return value;
+      if (value === "Santiago" || value === "Bus Santiago") return "Bus desde Santiago";
+      if (value === "Ribadumia" || value === "Bus Cambados-Ribadumia") return "Bus desde Cambados-Ribadumia";
+      if (value === "No" || value === "No necesito bus") return "No necesito bus";
+      return null;
+    }
+
+    function cleanName(value) {
+      return String(value || "").replace(/\s+/g, " ").trim();
+    }
+
+    function fresh() {
+      return {
+        step: "cover",
+        history: [],
+        submissionId: uid(),
+        delivery: null,
+        sentSignature: "",
+        companionDraft: "",
+        answers: {
+          asistira: null,
+          nombreNo: "",
+          nombrePrincipal: "",
+          modo: null,
+          acompanantes: [],
+          alojamiento: null,
+          bus: null,
+          alergias: {},
+          pista: null,
+          llora: null
+        }
+      };
+    }
+
+    function loadState() {
+      const base = fresh();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const data = JSON.parse(raw);
+        if (!data || typeof data !== "object") return base;
+        const a = data.answers || {};
+        base.step = typeof data.step === "string" ? data.step : "cover";
+        base.history = Array.isArray(data.history) ? data.history.filter((item) => typeof item === "string") : [];
+        base.submissionId = typeof data.submissionId === "string" ? data.submissionId : base.submissionId;
+        base.delivery = data.delivery || null;
+        base.sentSignature = typeof data.sentSignature === "string" ? data.sentSignature : "";
+        base.companionDraft = typeof data.companionDraft === "string" ? data.companionDraft : "";
+        base.answers = {
+          asistira: a.asistira === true ? true : a.asistira === false ? false : null,
+          nombreNo: typeof a.nombreNo === "string" ? a.nombreNo : "",
+          nombrePrincipal: typeof a.nombrePrincipal === "string" ? a.nombrePrincipal : "",
+          modo: a.modo === "solo" || a.modo === "mas" ? a.modo : null,
+          acompanantes: Array.isArray(a.acompanantes)
+            ? a.acompanantes
+              .filter((c) => c && typeof c.nombre === "string" && c.nombre.trim())
+              .map((c) => ({ id: String(c.id || uid()), nombre: cleanName(c.nombre) }))
+            : [],
+          alojamiento: a.alojamiento === true ? true : a.alojamiento === false ? false : null,
+          bus: normalizeBus(a.bus),
+          alergias: {},
+          pista: a.pista === "Sí" || a.pista === "Por supuesto que sí" ? "Por supuesto que sí" : null,
+          llora: a.llora === "Borja" || a.llora === "Ana" ? a.llora : null
+        };
+        if (a.alergias && typeof a.alergias === "object") {
+          Object.keys(a.alergias).forEach((key) => {
+            if (typeof a.alergias[key] === "string") base.answers.alergias[key] = a.alergias[key];
+          });
+        }
+        return base;
+      } catch (err) {
+        return fresh();
+      }
+    }
+
+    function coerce(s) {
+      const before = s.step;
+      if (s.step === "q1") s.step = "q2";
+      s.history = s.history.map((step) => (step === "q1" ? "cover" : step));
+      if (!STEPS.includes(s.step)) s.step = "cover";
+      const hist = [];
+      s.history.forEach((step) => {
+        if (STEPS.includes(step) && hist[hist.length - 1] !== step) hist.push(step);
+      });
+      s.history = hist;
+      const needsName = ["q3", "q4", "q5", "q6", "q7", "q8"];
+      if (needsName.includes(s.step) && !s.answers.nombrePrincipal.trim()) s.step = "q2";
+      if (s.step === "no-thanks" && !s.answers.nombreNo.trim()) s.step = "no-name";
+      if (s.step === "final" && !s.answers.llora) s.step = "cover";
+      if (s.step !== before) s.history = [];
+      while (s.history.length && s.history[s.history.length - 1] === s.step) s.history.pop();
+      return s;
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          step: state.step,
+          history: state.history,
+          submissionId: state.submissionId,
+          delivery: state.delivery,
+          sentSignature: state.sentSignature,
+          companionDraft: state.companionDraft || "",
+          answers: state.answers
+        }));
+      } catch (err) { /* seguimiento en memoria si el almacenamiento está bloqueado */ }
+    }
+
+    function prefersReduce() {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    function goTo(step) {
+      if (state.step !== step) {
+        state.history.push(state.step);
+        state.step = step;
+      }
+      save();
+      render();
+    }
+
+    function fallbackPrevious(step) {
+      const map = {
+        "no-name": "cover",
+        "no-thanks": "no-name",
+        q2: "cover",
+        q3: "q2",
+        q4: "q3",
+        q5: "q4",
+        q6: "q5",
+        q7: "q6",
+        q8: "q7",
+        final: state.answers.llora ? "q8" : "cover"
+      };
+      return map[step] || "cover";
+    }
+
+    function goBack() {
+      if (sending) return;
+      if (modal) {
+        closeModal();
+        return;
+      }
+      if (state.step === "cover") return;
+      if (state.history.length) state.step = state.history.pop();
+      else state.step = fallbackPrevious(state.step);
+      save();
+      render();
+    }
+
+    function render() {
+      const stepChanged = renderStep !== state.step;
+      renderStep = state.step;
+      if (stepChanged) formError = "";
+      clearTimeout(typingTimer);
+      const animate = stepChanged && !prefersReduce() && CHAT_STEPS.has(state.step);
+      if (animate) {
+        typing = true;
+        paint();
+        typingTimer = setTimeout(() => {
+          typing = false;
+          if (renderStep !== state.step) return;
+          paint();
+        }, TYPING_MS);
+      } else {
+        typing = false;
+        paint();
+      }
+      syncChrome();
+      syncModals();
+    }
+
+    function syncChrome() {
+      const onCover = state.step === "cover";
+      document.getElementById("btn-back").hidden = onCover;
+      document.getElementById("brand").hidden = !onCover;
+      document.getElementById("btn-planning").hidden = onCover;
+      document.querySelector(".app").classList.toggle("is-cover", onCover);
+      stage.dataset.step = state.step;
+    }
+
+    function paint() {
+      if (state.step === "cover") stage.innerHTML = coverHTML();
+      else if (state.step === "no-thanks") stage.innerHTML = farewellHTML();
+      else if (state.step === "final") stage.innerHTML = finalHTML();
+      else stage.innerHTML = chatHTML();
+      bindImages(stage);
+      const log = document.getElementById("log");
+      if (log) log.scrollTop = log.scrollHeight;
+      if (!typing && !modal) {
+        const focus = stage.querySelector("[data-autofocus]");
+        if (focus) focus.focus();
+      }
+      announce();
+    }
+
+    function announce() {
+      const live = document.getElementById("live");
+      const text = typing ? "escribiendo..." : plainStep();
+      if (live && live.textContent !== text) live.textContent = text;
+    }
+
+    function plainStep() {
+      if (state.step === "cover") return "Ana y Borja. 18 de septiembre de 2027. Finca Laureatus. ¿Vas a asistir?";
+      if (state.step === "no-thanks") return "Gracias, " + state.answers.nombreNo.trim() + ".";
+      if (state.step === "final") return "Información y horario de la boda.";
+      if (state.step === "no-name") return "¿Cómo te llamas?";
+      const q = QUESTIONS[state.step];
+      return q ? q.html().replace(/<[^>]+>/g, "") : "";
+    }
+
+    function bindCouple(root) {
+      root.querySelectorAll("img[data-couple]").forEach((img) => {
+        if (img.dataset.bound === "1") return;
+        img.dataset.bound = "1";
+        const slot = img.closest(".couple-slot");
+        const fail = () => {
+          if (slot) slot.classList.add("is-fallback");
+          img.remove();
+        };
+        img.addEventListener("error", fail);
+        img.src = IMAGEN_AVATAR;
+        if (img.complete && img.naturalWidth === 0) fail();
+      });
+    }
+
+    function bindImages(root) {
+      root.querySelectorAll("img[data-fallback]").forEach((img) => {
+        const fail = () => {
+          const frame = img.closest(".frame");
+          if (frame) frame.classList.add("is-fallback");
+          img.remove();
+        };
+        img.addEventListener("error", fail);
+        if (img.complete && img.naturalWidth === 0) fail();
+      });
+      bindCouple(root);
+    }
+
+    function grapeLeaf(fill, opacity) {
+      return `<g>
+        <path d="M0 11C-1.2 8-2.2 7.2-4.4 8-7.2 9-9.6 6.4-8.2 3.6-11 2.6-11.2-1.2-8.2-2-9.6-5.4-6.6-9.2-3-7.4-3.4-11-.2-13 0-10.2.2-13 3.4-11 3-7.4 6.6-9.2 9.6-5.4 8.2-2 11.2-1.2 11 2.6 8.2 3.6 9.6 6.4 7.2 9 4.4 8 2.2 7.2 1.2 8 0 11Z" fill="${fill}" fill-opacity="${opacity}" stroke="#2F3A28" stroke-width=".65" stroke-linejoin="round"/>
+        <path d="M0 9V-8.2M0-1C-3.2-2.6-6-1.8-7.4.2M0-1C3.2-2.6 6-1.8 7.4.2M0-4.2C-2-6-3.6-5.2-4.4-3.6M0-4.2C2-6 3.6-5.2 4.4-3.6" stroke="#3D4A35" stroke-width=".4" fill="none" stroke-linecap="round"/>
+      </g>`;
+    }
+
+    function grapeCluster(x, y, scale) {
+      const grapes = [
+        [0, 0, 2.15, "#7D8C6F", ".82"],
+        [2.5, -1.15, 2, "#3D4A35", ".72"],
+        [-2.35, -1.2, 1.95, "#A7B49B", ".9"],
+        [0.35, -2.85, 1.9, "#6A7A5C", ".78"],
+        [2.7, -3.45, 1.7, "#A7B49B", ".7"],
+        [-1.7, -3.7, 1.6, "#B5A47A", ".8"],
+        [0.7, -5, 1.45, "#3D4A35", ".55"]
+      ];
+      return `<g transform="translate(${x} ${y}) scale(${scale})">${grapes.map(([dx, dy, r, fill, opacity]) => `<circle cx="${dx}" cy="${dy}" r="${r}" fill="${fill}" fill-opacity="${opacity}"/>`).join("")}</g>`;
+    }
+
+    function grapeSprig(extra) {
+      return `<svg class="sprig${extra ? " " + extra : ""}" viewBox="0 0 150 52" fill="none" aria-hidden="true">
+        <path d="M2 36C30 38 58 31 88 33c22 1 40-4 58-12" stroke="#6A7A5C" stroke-width="1.05" stroke-linecap="round"/>
+        <path d="M70 33c6-11-5-18 3-24 7-5 12 3 8 8" stroke="#7D8C6F" stroke-width=".9" fill="none" stroke-linecap="round"/>
+        <path d="M78 14c3-4 1-7 5-8" stroke="#B5A47A" stroke-width=".6" fill="none" stroke-linecap="round"/>
+        <g transform="translate(36 34) rotate(-36) scale(1.05)">${grapeLeaf("#A7B49B", ".78")}</g>
+        <path d="M112 28c6 1 12 0 16 4" stroke="#6A7A5C" stroke-width=".7" stroke-linecap="round"/>
+        ${grapeCluster(126, 36, 2)}
+      </svg>`;
+    }
+
+    function cornerVine(place) {
+      return `<svg class="vine ${place}" viewBox="0 0 96 132" fill="none" aria-hidden="true">
+        <path d="M18 126C22 98 18 70 34 46c8-14 8-26 2-36" stroke="#6A7A5C" stroke-width="1" stroke-linecap="round"/>
+        <path d="M32 64c14-4 22-16 16-24-3 8-10 10-16 8" stroke="#7D8C6F" stroke-width=".85" fill="none" stroke-linecap="round"/>
+        <path d="M48 44c4-4 2-8 6-9" stroke="#B5A47A" stroke-width=".55" fill="none" stroke-linecap="round"/>
+        <g transform="translate(36 92) rotate(-24) scale(1.35)">${grapeLeaf("#A7B49B", ".8")}</g>
+        <g transform="translate(46 50) rotate(8) scale(.85)">${grapeLeaf("#7D8C6F", ".55")}</g>
+        <path d="M22 108c10 2 16 8 22 14" stroke="#6A7A5C" stroke-width=".7" stroke-linecap="round"/>
+        ${grapeCluster(52, 116, 1.65)}
+      </svg>`;
+    }
+
+    function coverHTML() {
+      return `
+        <section class="cover screen">
+          <div class="invite">
+            ${cornerVine("tl")}
+            ${cornerVine("tr")}
+            ${cornerVine("bl")}
+            ${cornerVine("br")}
+            <div class="crest">
+              ${grapeSprig()}
+              <p class="crest-kicker">Nos casamos</p>
+              ${grapeSprig("flip")}
+            </div>
+            <div class="mat">
+              <div class="frame hero">
+                <img src="${e(IMAGEN_PORTADA)}" alt="Ana y Borja" data-fallback fetchpriority="high">
+                <div class="fallback">
+                  ${grapeSprig()}
+                  <p class="mono">A <em>&</em> B</p>
+                  <p class="fallback-place">${e(EVENTO.lugar)}</p>
+                </div>
+              </div>
+            </div>
+            <div class="sea-line" aria-hidden="true"><svg viewBox="0 0 280 16" preserveAspectRatio="none"><path d="M0 10Q20 2 40 10t40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#2C8299" stroke-width="1.6"/><path d="M0 13Q20 7 40 13t40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#DFA844" stroke-width="1.1" opacity=".85"/></svg></div>
+            <div class="cover-copy">
+              <h1>${e(EVENTO.nombres)}</h1>
+              <div class="lockup">
+                <p class="date">${e(EVENTO.fecha)}</p>
+                <div class="divider" aria-hidden="true">${grapeSprig()}</div>
+                <p class="venue">${e(EVENTO.lugar)}</p>
+              </div>
+              <button type="button" class="btn line planning" data-action="planning">Ver planning</button>
+            </div>
+            <div class="ask">
+              <p>¿Vas a asistir?</p>
+              <div class="pair">
+                <button type="button" class="btn solid" data-action="asiste" data-value="si">Sí</button>
+                <button type="button" class="btn line" data-action="asiste" data-value="no">No</button>
+              </div>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function farewellHTML() {
+      const nombre = state.answers.nombreNo.trim();
+      return `
+        <section class="bye screen">
+          ${bannerHTML()}
+          <p class="mono" aria-hidden="true">A <em>&</em> B</p>
+          <h1>Gracias, ${e(nombre)}</h1>
+          <p>Sentimos mucho que no puedas acompañarnos. Para nosotros era importante contar contigo, y te vamos a echar de menos.</p>
+          <p class="sign">Un abrazo enorme,<br>Ana y Borja</p>
+        </section>`;
+    }
+
+    function finalHTML() {
+      const nombre = state.answers.nombrePrincipal.trim();
+      const first = nombre ? nombre.split(" ")[0] : "";
+      const heading = first ? "Gracias, " + first : "Os esperamos";
+      const lede = first
+        ? "Tu sitio está reservado. Aquí tienes la información y el horario."
+        : "Ya está todo anotado. Aquí tienes la información y el horario.";
+      const notes = personalNotes().map((note) => `<p>${e(note)}</p>`).join("");
+      return `
+        <section class="final screen">
+          ${bannerHTML()}
+          <button type="button" class="frame final-frame" data-action="planning" aria-label="Ampliar planning">
+            <img src="${e(IMAGEN_PLANNING)}" alt="Planning de la boda" data-fallback>
+            <span class="fallback"><span class="mono">Planning</span></span>
+          </button>
+          <p class="eyebrow">${e(EVENTO.lugar)}</p>
+          <h1>${e(heading)}</h1>
+          <p class="lede">${e(lede)}</p>
+          <div class="meta">
+            <strong>${e(EVENTO.fechaLarga)}</strong>
+            <span>${e(EVENTO.direccion)}</span>
+            <a href="${e(EVENTO.maps)}" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+          </div>
+          <p class="eyebrow">Horario</p>
+          ${scheduleBlock()}
+          ${notes ? `<div class="notes">${notes}</div>` : ""}
+          <p class="sign end">Con cariño, Ana y Borja</p>
+        </section>`;
+    }
+
+    function personalNotes() {
+      const a = state.answers;
+      const notes = [];
+      if (a.alojamiento === true) notes.push("Alojamiento: hablad con Ana y Borja. Será en la zona de Ribadumia-Cambados.");
+      if (a.bus === "Bus desde Santiago" || a.bus === "Bus desde Cambados-Ribadumia") {
+        notes.push("Transporte: " + a.bus + ". Así nadie conduce después del Albariño.");
+      }
+      return notes;
+    }
+
+    function scheduleBlock() {
+      const items = HORARIO.map((item, index) => `
+        <li class="slot">
+          <span class="hora">${e(item.hora)}</span>
+          <span class="rail" aria-hidden="true"><i></i>${index < HORARIO.length - 1 ? "<b></b>" : ""}</span>
+          <span class="what"><strong>${e(item.titulo)}</strong><em>${e(item.detalle)}</em></span>
+        </li>`).join("");
+      return `<ol class="schedule">${items}</ol>`;
+    }
+
+    function bannerHTML() {
+      if (state.delivery !== "error") return "";
+      return `<div class="banner" role="status">Tu respuesta está guardada en este móvil, pero no hemos podido enviarla.<br><button type="button" data-action="retry">Reintentar</button></div>`;
+    }
+
+    function chatHTML() {
+      return `
+        <section class="chat">
+          <div class="log" id="log">${bubbles(messages())}</div>
+          ${typing ? "" : `<div class="dock" id="dock">${dockHTML()}</div>`}
+        </section>`;
+    }
+
+    function messages() {
+      if (state.step === "no-name") {
+        return [{ who: "bot", html: "La ría se queda sin ti, y nos da pena. ¿Cómo te llamas?", current: true }];
+      }
+      const idx = ORDER.indexOf(state.step);
+      if (idx < 0) return [];
+      const list = [];
+      for (let i = 0; i <= idx; i += 1) {
+        const id = ORDER[i];
+        const q = QUESTIONS[id];
+        list.push({ who: "bot", html: q.html(), current: i === idx });
+        if (i < idx) list.push({ who: "me", text: q.answer() });
+      }
+      return list;
+    }
+
+    function bubbles(list) {
+      return list.map((msg) => {
+        const showTyping = typing && msg.current;
+        if (msg.who === "bot") {
+          const inner = showTyping
+            ? '<span class="typing-line">escribiendo<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span>'
+            : msg.html;
+          return `<div class="msg bot"><div class="avatar couple-slot" aria-hidden="true"><img src="${e(IMAGEN_AVATAR)}" alt="" data-couple><span class="couple-mono">A&amp;B</span></div><div class="bubble${showTyping ? " is-typing" : ""}">${inner}</div></div>`;
+        }
+        return `<div class="msg me"><div class="bubble">${e(msg.text)}</div></div>`;
+      }).join("");
+    }
+
+    function errorHTML() {
+      return formError ? `<p class="error" role="alert">${e(formError)}</p>` : "";
+    }
+
+    function choiceButtons(options, action, selected, layout) {
+      const cls = layout === "pair" ? "pair" : "stack-btns";
+      return `<div class="${cls}">${options.map(([value, label]) => {
+        const on = selected === value;
+        return `<button type="button" class="btn line${on ? " is-selected" : ""}" data-action="${e(action)}" data-value="${e(value)}" aria-pressed="${on ? "true" : "false"}"${sending ? " disabled" : ""}>${e(label)}</button>`;
+      }).join("")}</div>`;
+    }
+
+    function dockHTML() {
+      const a = state.answers;
+      if (state.step === "no-name") {
+        return `
+          <form data-form="nombre-no" novalidate>
+            <label class="stack" for="nombre-no"><span class="lbl">Nombre</span>
+              <input id="nombre-no" class="field" data-field="nombreNo" data-autofocus maxlength="80" autocomplete="name" spellcheck="false" placeholder="Tu nombre" value="${e(a.nombreNo)}">
+            </label>
+            ${errorHTML()}
+            <button type="submit" class="btn solid"${sending ? " disabled" : ""}>${sending ? "Enviando…" : "Enviar"}</button>
+          </form>`;
+      }
+      if (state.step === "q2") {
+        return `
+          <form data-form="nombre-principal" novalidate>
+            <label class="stack" for="nombre-principal"><span class="lbl">Tu nombre</span>
+              <input id="nombre-principal" class="field" data-field="nombrePrincipal" data-autofocus maxlength="80" autocomplete="name" spellcheck="false" placeholder="Nombre y apellidos" value="${e(a.nombrePrincipal)}">
+            </label>
+            ${errorHTML()}
+            <button type="submit" class="btn solid">Enviar</button>
+          </form>`;
+      }
+      if (state.step === "q3") {
+        return `
+          ${choiceButtons([["solo", "Solo"], ["mas", "Respondo por más personas"]], "modo", a.modo || "", "stack")}
+          ${a.modo === "mas" ? companionPanel() : ""}
+          ${errorHTML()}`;
+      }
+      if (state.step === "q4") {
+        const selected = a.alojamiento === true ? "si" : a.alojamiento === false ? "no" : "";
+        return `
+          ${choiceButtons([["si", "Sí"], ["no", "No"]], "alojamiento", selected, "pair")}
+          ${a.alojamiento === true ? `<div class="note-card"><p class="hint">Cama con brisa de ría, no con resaca al volante.</p><p>Hablad con Ana y Borja — el alojamiento será en la zona de Ribadumia-Cambados.</p><button type="button" class="btn solid" data-action="next-alojamiento">Siguiente →</button></div>` : ""}
+          ${errorHTML()}`;
+      }
+      if (state.step === "q5") {
+        return choiceButtons(BUS_OPTIONS.map((option) => [option, option]), "bus", a.bus || "", "stack");
+      }
+      if (state.step === "q6") {
+        const rows = allergyRows();
+        return `
+          <form data-form="alergias" novalidate>
+            ${rows.map((row, index) => `
+              <label class="stack"><span class="lbl">Alergias/intolerancias de ${e(row.label)}</span>
+                <input class="field" data-field="alergia" data-key="${e(row.key)}" ${index === 0 ? "data-autofocus" : ""} maxlength="140" placeholder="Ninguna" autocomplete="off" value="${e(a.alergias[row.key] || "")}">
+              </label>`).join("")}
+            ${errorHTML()}
+            <button type="submit" class="btn solid">Continuar</button>
+          </form>`;
+      }
+      if (state.step === "q7") {
+        return choiceButtons(
+          [["Por supuesto que sí", "Por supuesto que sí"], ["No", "No"]],
+          "pista",
+          a.pista || "",
+          "stack"
+        );
+      }
+      if (state.step === "q8") {
+        return `
+          ${choiceButtons([["Borja", "Borja"], ["Ana", "Ana"]], "llora", a.llora || "", "pair")}
+          ${sending ? '<p class="hint">Enviando tu confirmación…</p>' : ""}`;
+      }
+      return "";
+    }
+
+    function companionPanel() {
+      const people = state.answers.acompanantes.map((person) => `
+        <li>
+          <span>${e(person.nombre)}</span>
+          <button type="button" data-action="remove-companion" data-id="${e(person.id)}" aria-label="Quitar a ${e(person.nombre)}">Quitar</button>
+        </li>`).join("");
+      return `
+        <div class="panel">
+          ${people ? `<ul class="people">${people}</ul>` : '<p class="hint">Aún no has añadido a nadie.</p>'}
+          <form data-form="add-companion" novalidate>
+            <label class="stack" for="companion-input"><span class="lbl">Nombre del acompañante</span>
+              <input id="companion-input" class="field" data-autofocus maxlength="80" spellcheck="false" autocomplete="off" placeholder="Nombre" value="${e(state.companionDraft || "")}">
+            </label>
+            <button type="submit" class="btn line">+ Añadir persona</button>
+          </form>
+          <button type="button" class="btn solid" data-action="next-companions">Siguiente →</button>
+        </div>`;
+    }
+
+    function allergyRows() {
+      const rows = [{ key: "principal", label: state.answers.nombrePrincipal.trim() || "ti" }];
+      state.answers.acompanantes.forEach((person) => {
+        rows.push({ key: person.id, label: person.nombre });
+      });
+      return rows;
+    }
+
+    function allergyAnswer() {
+      return allergyRows().map((row) => {
+        const value = (state.answers.alergias[row.key] || "").trim();
+        return row.label + ": " + (value || "ninguna");
+      }).join(" · ");
+    }
+
+    function clearCompanions() {
+      const principal = state.answers.alergias.principal || "";
+      state.answers.acompanantes = [];
+      state.answers.alergias = { principal };
+    }
+
+    function addCompanion(raw) {
+      const nombre = cleanName(raw);
+      state.companionDraft = nombre;
+      if (!nombre) {
+        formError = "Escribe un nombre para añadirlo.";
+        render();
+        return false;
+      }
+      if (state.answers.acompanantes.some((person) => person.nombre.toLowerCase() === nombre.toLowerCase())) {
+        formError = "Ese nombre ya está en la lista.";
+        render();
+        return false;
+      }
+      if (state.answers.acompanantes.length >= MAX_COMPANIONS) {
+        formError = "Puedes añadir hasta 10 personas desde este móvil.";
+        render();
+        return false;
+      }
+      state.answers.acompanantes.push({ id: uid(), nombre });
+      state.answers.modo = "mas";
+      state.companionDraft = "";
+      formError = "";
+      save();
+      render();
+      return true;
+    }
+
+    function removeCompanion(id) {
+      state.answers.acompanantes = state.answers.acompanantes.filter((person) => person.id !== id);
+      delete state.answers.alergias[id];
+      save();
+      render();
+    }
+
+    function nextCompanions() {
+      const input = document.getElementById("companion-input");
+      const draft = cleanName(input ? input.value : state.companionDraft);
+      if (draft) {
+        const exists = state.answers.acompanantes.some((person) => person.nombre.toLowerCase() === draft.toLowerCase());
+        if (!exists) {
+          if (state.answers.acompanantes.length >= MAX_COMPANIONS) {
+            formError = "Puedes añadir hasta 10 personas desde este móvil.";
+            render();
+            return;
+          }
+          state.answers.acompanantes.push({ id: uid(), nombre: draft });
+        }
+      }
+      if (!state.answers.acompanantes.length) {
+        formError = "Añade al menos una persona, o elige Solo.";
+        state.companionDraft = draft;
+        render();
+        return;
+      }
+      state.answers.modo = "mas";
+      state.companionDraft = "";
+      formError = "";
+      goTo("q4");
+    }
+
+    function submitPrincipal() {
+      const input = document.getElementById("nombre-principal");
+      const nombre = cleanName(input ? input.value : state.answers.nombrePrincipal);
+      if (!nombre) {
+        formError = "Necesitamos tu nombre para continuar.";
+        render();
+        return;
+      }
+      state.answers.nombrePrincipal = nombre;
+      goTo("q3");
+    }
+
+    async function submitNo() {
+      if (sending) return;
+      const input = document.getElementById("nombre-no");
+      const nombre = cleanName(input ? input.value : state.answers.nombreNo);
+      if (!nombre) {
+        formError = "Escríbenos tu nombre.";
+        render();
+        return;
+      }
+      state.answers.nombreNo = nombre;
+      state.answers.asistira = false;
+      sending = true;
+      paint();
+      try {
+        const payload = buildNoPayload();
+        const signature = signatureOf(payload);
+        if (state.sentSignature !== signature || state.delivery === "error") {
+          await deliver(payload);
+          if (state.delivery !== "error") state.sentSignature = signature;
+        }
+      } catch (err) {
+        state.delivery = "error";
+        save();
+      } finally {
+        sending = false;
+      }
+      goTo("no-thanks");
+    }
+
+    function submitAlergias() {
+      stage.querySelectorAll('[data-field="alergia"]').forEach((input) => {
+        state.answers.alergias[input.getAttribute("data-key")] = input.value;
+      });
+      save();
+      goTo("q7");
+    }
+
+    function chooseAttendance(yes) {
+      state.answers.asistira = yes;
+      if (yes) goTo("q2");
+      else goTo("no-name");
+    }
+
+    function chooseModo(value) {
+      if (value === "solo") {
+        state.answers.modo = "solo";
+        clearCompanions();
+        goTo("q4");
+        return;
+      }
+      state.answers.modo = "mas";
+      formError = "";
+      save();
+      render();
+    }
+
+    function chooseLodging(yes) {
+      state.answers.alojamiento = yes;
+      if (yes) {
+        save();
+        render();
+        return;
+      }
+      goTo("q5");
+    }
+
+    function chooseBus(value) {
+      state.answers.bus = value;
+      goTo("q6");
+    }
+
+    function choosePista(value) {
+      if (value === "No") {
+        openModal("warning");
+        return;
+      }
+      state.answers.pista = value;
+      goTo("q8");
+    }
+
+    async function submitSi(value) {
+      if (sending) return;
+      state.answers.llora = value;
+      save();
+      sending = true;
+      paint();
+      try {
+        const payload = buildSiPayload();
+        const signature = signatureOf(payload);
+        if (state.sentSignature !== signature || state.delivery === "error") {
+          await deliver(payload);
+          if (state.delivery !== "error") state.sentSignature = signature;
+        }
+      } catch (err) {
+        state.delivery = "error";
+        save();
+      } finally {
+        sending = false;
+      }
+      modal = null;
+      goTo("final");
+    }
+
+    async function retryDelivery() {
+      if (sending) return;
+      const payload = state.answers.llora ? buildSiPayload() : buildNoPayload();
+      sending = true;
+      paint();
+      try {
+        await deliver(payload);
+        if (state.delivery !== "error") state.sentSignature = signatureOf(payload);
+      } finally {
+        sending = false;
+      }
+      render();
+    }
+
+    function buildSiPayload() {
+      const a = state.answers;
+      const principal = a.nombrePrincipal.trim();
+      const personas = [
+        { nombre: principal, rol: "principal", alergias: (a.alergias.principal || "").trim() }
+      ];
+      a.acompanantes.forEach((person) => {
+        personas.push({
+          nombre: person.nombre.trim(),
+          rol: "acompanante",
+          alergias: (a.alergias[person.id] || "").trim()
+        });
+      });
+      return {
+        submissionId: state.submissionId,
+        tipo: "si",
+        timestamp: new Date().toISOString(),
+        evento: "Ana y Borja · 18 de septiembre de 2027 · Finca Laureatus",
+        nombrePrincipal: principal,
+        acompanantes: a.acompanantes.map((person) => person.nombre.trim()),
+        alojamiento: a.alojamiento ? "Sí" : "No",
+        bus: a.bus,
+        alergias: personas.map((person) => ({ nombre: person.nombre, detalle: person.alergias })),
+        personas,
+        pista: a.pista,
+        lloraMas: a.llora,
+        filas: personas.map((person) => ({
+          nombre: person.nombre,
+          asistencia: "Sí",
+          registrado_por: principal,
+          bus: busSi(a.bus),
+          bus_origen: busOrigen(a.bus),
+          alojamiento: a.alojamiento ? "Sí" : "No",
+          alergias: person.alergias || "Ninguna",
+          baile: a.pista == null ? "" : String(a.pista),
+          llorara: a.llora || ""
+        }))
+      };
+    }
+
+    function busOrigen(bus) {
+      if (bus === "Bus desde Santiago") return "Santiago";
+      if (bus === "Bus desde Cambados-Ribadumia") return "Cambados-Ribadumia";
+      return "—";
+    }
+
+    function busSi(bus) {
+      return busOrigen(bus) === "—" ? "No" : "Sí";
+    }
+
+    function buildNoPayload() {
+      return {
+        submissionId: state.submissionId,
+        tipo: "no",
+        timestamp: new Date().toISOString(),
+        evento: "Ana y Borja · 18 de septiembre de 2027 · Finca Laureatus",
+        nombre: state.answers.nombreNo.trim(),
+        filas: [{
+          nombre: state.answers.nombreNo.trim(),
+          asistencia: "No",
+          registrado_por: state.answers.nombreNo.trim(),
+          bus: "No",
+          bus_origen: "—",
+          alojamiento: "No",
+          alergias: "Ninguna",
+          baile: "",
+          llorara: ""
+        }]
+      };
+    }
+
+    function signatureOf(payload) {
+      return JSON.stringify({
+        submissionId: payload.submissionId,
+        tipo: payload.tipo,
+        nombre: payload.nombre || "",
+        nombrePrincipal: payload.nombrePrincipal || "",
+        acompanantes: payload.acompanantes || [],
+        alojamiento: payload.alojamiento || "",
+        bus: payload.bus || "",
+        alergias: payload.alergias || [],
+        pista: payload.pista || "",
+        lloraMas: payload.lloraMas || "",
+        filas: payload.filas || []
+      });
+    }
+
+    function configuredWebhook() {
+      const override = typeof window.__webhookOverride === "string" ? window.__webhookOverride.trim() : "";
+      const raw = override || String(WEBHOOK_URL || "").trim();
+      if (!raw) return "";
+      if (!/^https:\/\/.+/i.test(raw)) {
+        if (!override && !webhookWarned) {
+          webhookWarned = true;
+          console.warn("WEBHOOK_URL tiene que ser una URL https (la /exec de Apps Script).");
+        }
+        return "";
+      }
+      return raw;
+    }
+
+    // text/plain + no-cors evita el preflight que Apps Script no contesta.
+    // Prueba local opcional: window.__webhookOverride = "https://ejemplo.test/rsvp"
+    async function deliver(payload) {
+      const url = configuredWebhook();
+      if (!url) {
+        state.delivery = "local";
+        save();
+        return;
+      }
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          cache: "no-cache",
+          redirect: "follow",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        state.delivery = "ok";
+      } catch (err) {
+        state.delivery = "error";
+      }
+      save();
+    }
+
+    function openModal(name) {
+      modal = name;
+      syncModals();
+    }
+
+    function closeModal() {
+      modal = null;
+      syncModals();
+    }
+
+    function resetAll() {
+      clearTimeout(typingTimer);
+      typing = false;
+      sending = false;
+      formError = "";
+      modal = null;
+      state = fresh();
+      renderStep = null;
+      save();
+      render();
+    }
+
+    function modalHTML(name) {
+      if (name === "planning") {
+        return `
+          <div class="backdrop" data-modal="planning">
+            <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+              <div class="grabber" aria-hidden="true"></div>
+              <div class="sheet-bar">
+                <h2 id="dlg-title">Planning</h2>
+                <button type="button" data-dismiss data-initial-focus>Cerrar</button>
+              </div>
+              <div class="frame planning-frame">
+                <img src="${e(IMAGEN_PLANNING)}" alt="Planning de la boda" data-fallback>
+                <div class="fallback">
+                  <p class="mono">Brindis a la vista</p>
+                  <p>El planning de la bodega y el mar todavía está en la barrica. En cuanto esté la imagen, brindamos aquí. Mientras, el horario:</p>
+                  ${scheduleBlock()}
+                  <p class="where">${e(EVENTO.direccion)}</p>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }
+      if (name === "warning") {
+        return `
+          <div class="backdrop center" data-modal="warning">
+            <div class="dialog warn" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+              <div class="seal warn" aria-hidden="true">!</div>
+              <h2 id="dlg-title">¿Sin baile?</h2>
+              <p>¿Con Albariño en la copa y los pies quietos? En las Rías eso no cuela. Esa respuesta no es válida: vuelve y elige la pista.</p>
+              <button type="button" class="btn solid" data-dismiss data-initial-focus>Elegir de nuevo</button>
+            </div>
+          </div>`;
+      }
+      if (name === "accepted") {
+        return `
+          <div class="backdrop center" data-modal="accepted">
+            <div class="dialog ok" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+              <div class="seal ok" aria-hidden="true">✓</div>
+              <h2 id="dlg-title">Invitación aceptada</h2>
+              <p>Ya tienes el planning y el horario del día.</p>
+              <button type="button" class="btn solid" data-dismiss data-initial-focus>Ver el día</button>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="backdrop center" data-modal="reset">
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+            <h2 id="dlg-title">¿Reiniciar?</h2>
+            <p>Se borrarán las respuestas guardadas en este móvil. Si solo quieres cambiar una respuesta, usa ← Volver.</p>
+            <button type="button" class="btn solid" data-dismiss data-initial-focus>Seguir aquí</button>
+            <button type="button" class="btn line danger" data-modal-action="confirm-reset">Sí, reiniciar</button>
+          </div>
+        </div>`;
+    }
+
+    function syncModals() {
+      const app = document.querySelector(".app");
+      if (!modal) {
+        modalRoot.innerHTML = "";
+        app.inert = false;
+        return;
+      }
+      modalRoot.innerHTML = modalHTML(modal);
+      bindImages(modalRoot);
+      app.inert = true;
+      const focus = modalRoot.querySelector("[data-initial-focus]");
+      if (focus) focus.focus();
+    }
+
+    function onStageClick(ev) {
+      const btn = ev.target.closest("[data-action]");
+      if (!btn || btn.disabled || sending) return;
+      const action = btn.getAttribute("data-action");
+      const value = btn.getAttribute("data-value");
+      if (action === "planning") openModal("planning");
+      else if (action === "asiste") chooseAttendance(value === "si");
+      else if (action === "modo") chooseModo(value);
+      else if (action === "remove-companion") removeCompanion(btn.getAttribute("data-id"));
+      else if (action === "next-companions") nextCompanions();
+      else if (action === "alojamiento") chooseLodging(value === "si");
+      else if (action === "next-alojamiento") goTo("q5");
+      else if (action === "bus") chooseBus(value);
+      else if (action === "pista") choosePista(value);
+      else if (action === "llora") submitSi(value);
+      else if (action === "retry") retryDelivery();
+    }
+
+    function onSubmit(ev) {
+      const form = ev.target;
+      if (!(form instanceof HTMLFormElement)) return;
+      ev.preventDefault();
+      if (sending) return;
+      const kind = form.getAttribute("data-form");
+      if (kind === "nombre-principal") submitPrincipal();
+      else if (kind === "nombre-no") submitNo();
+      else if (kind === "add-companion") {
+        const input = form.querySelector("input");
+        addCompanion(input ? input.value : "");
+      } else if (kind === "alergias") submitAlergias();
+    }
+
+    function onField(ev) {
+      const input = ev.target;
+      if (!(input instanceof HTMLInputElement)) return;
+      const field = input.getAttribute("data-field");
+      if (field === "nombrePrincipal") state.answers.nombrePrincipal = input.value;
+      else if (field === "nombreNo") state.answers.nombreNo = input.value;
+      else if (field === "alergia") state.answers.alergias[input.getAttribute("data-key")] = input.value;
+      else if (input.id === "companion-input") state.companionDraft = input.value;
+      else return;
+      save();
+    }
+
+    function bindViewport() {
+      const app = document.querySelector(".app");
+      if (!window.visualViewport) return;
+      const sync = () => {
+        const vv = window.visualViewport;
+        if (!vv || vv.height < 200) return;
+        app.style.height = Math.round(vv.height) + "px";
+        app.style.top = Math.round(vv.offsetTop) + "px";
+      };
+      window.visualViewport.addEventListener("resize", sync);
+      window.visualViewport.addEventListener("scroll", sync);
+      sync();
+    }
+
+    document.getElementById("btn-back").addEventListener("click", goBack);
+    document.getElementById("btn-planning").addEventListener("click", () => openModal("planning"));
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      if (!sending) openModal("reset");
+    });
+    stage.addEventListener("click", onStageClick);
+    stage.addEventListener("submit", onSubmit);
+    stage.addEventListener("input", onField);
+    stage.addEventListener("change", onField);
+    stage.addEventListener("focusin", (ev) => {
+      if (ev.target instanceof HTMLInputElement) {
+        setTimeout(() => ev.target.scrollIntoView({ block: "nearest" }), 80);
+      }
+    });
+    modalRoot.addEventListener("click", (ev) => {
+      const actionBtn = ev.target.closest("[data-modal-action]");
+      if (actionBtn) {
+        if (actionBtn.getAttribute("data-modal-action") === "confirm-reset") resetAll();
+        return;
+      }
+      if (ev.target.closest("[data-dismiss]")) {
+        closeModal();
+        return;
+      }
+      if (ev.target.classList.contains("backdrop")) closeModal();
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && modal && !sending) closeModal();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") save();
+    });
+
+    bindViewport();
+    bindCouple(document);
+    render();
+  </script>
+</body>
+<!--
+// Google Apps Script · Boda Ana y Borja · Confirmaciones RSVP
+// Pegar en Extensiones > Apps Script de la hoja "Boda Ana y Borja - Confirmaciones RSVP".
+// Implementar > Nueva implementación > Aplicación web (Ejecutar como: yo; Acceso: cualquier usuario).
+// Copiar la URL /exec y pegarla en WEBHOOK_URL de index.html.
+// La web envía JSON como text/plain; cada elemento de data.filas es UNA persona = UNA fila.
+
+var SHEET_NAME = 'Respuestas';
+var HEADERS = ['Fecha y hora', 'Asistencia', 'Nombre', 'Registrado por', 'Bus', 'Desde dónde (Bus)', 'Alojamiento', 'Alergias', 'Pista de baile', '¿Quién llorará más?'];
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+    if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+    var filas = Array.isArray(data.filas) ? data.filas : [];
+    var fecha = new Date();
+    var rows = filas.map(function (f) {
+      return [
+        fecha,
+        f.asistencia || '',
+        f.nombre || '',
+        f.registrado_por || '',
+        f.bus || 'No',
+        f.bus_origen || '—',
+        f.alojamiento || 'No',
+        f.alergias || 'Ninguna',
+        f.baile || '',
+        f.llorara || ''
+      ];
+    });
+    if (rows.length) {
+      sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, HEADERS.length).setValues(rows);
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, filas: rows.length }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet() {
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, servicio: 'RSVP Boda Ana y Borja' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+-->
+</html>
