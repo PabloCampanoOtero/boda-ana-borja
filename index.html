@@ -660,7 +660,18 @@
       color: #1B5E7A;
       margin: 0;
     }
-    .lockup { margin-top: 8px; }
+    .countdown { display: flex; justify-content: center; gap: 7px; margin: 8px auto 6px; }
+    .cd-unit {
+      min-width: 58px; padding: 5px 4px 4px; border-radius: 12px;
+      background: rgba(247, 241, 230, 0.92); border: 1px solid #E4D9C6;
+      box-shadow: 0 1px 2px rgba(27, 94, 122, 0.08);
+      display: flex; flex-direction: column; align-items: center; line-height: 1;
+    }
+    .cd-num { font-family: "Cormorant Garamond", "Playfair Display", Palatino, serif; font-weight: 600; font-size: 23px; color: #1B5E7A; font-variant-numeric: tabular-nums; }
+    .cd-lbl { margin-top: 3px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #7D8C6F; }
+    .countdown.done { font-family: "Cormorant Garamond", Palatino, serif; font-style: italic; font-size: 22px; color: #1B5E7A; }
+    .planning-frame .fallback .mono { font-size: 30px; line-height: 1.1; margin-top: 4px; }
+    .lockup { margin-top: 2px; }
     .lockup .date, .lockup .venue {
       margin: 0;
       color: #3D4A35;
@@ -764,6 +775,80 @@
         transition: none !important;
       }
     }
+
+    /* ===== Scroll natural del documento + portada adaptable ===== */
+    html, body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Solo html desplaza: si body también fuese contenedor de scroll, iOS rompe sticky y el desplazamiento. */
+    body { overflow: visible; touch-action: pan-y pinch-zoom; overscroll-behavior-y: auto; }
+    .app {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      margin: 0 auto;
+      height: auto;
+      min-height: 100dvh;
+      overflow: visible;
+    }
+    .topbar { position: sticky; top: 0; }
+    #stage { flex: 1 0 auto; min-height: 0; }
+    .cover, .final, .bye { flex: 1 0 auto; overflow: visible; }
+    .chat { flex: 1 0 auto; }
+    .log { flex: 1 0 auto; overflow: visible; overscroll-behavior: auto; }
+    .dock {
+      position: sticky;
+      bottom: 0;
+      z-index: 4;
+      max-height: none;
+      overflow: visible;
+      background: var(--ivory);
+    }
+    .backdrop { overscroll-behavior: contain; }
+    .sheet { max-height: 92dvh; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+    .cover { padding: 4px clamp(10px, 3.5vw, 14px) clamp(8px, 1.6dvh, 12px); }
+    .invite { padding: clamp(8px, 1.6dvh, 12px) 16px clamp(10px, 1.8dvh, 14px); justify-content: space-between; gap: clamp(4px, 1dvh, 10px); }
+    .cover .mat { max-width: min(332px, calc((100dvh - 330px) * 1.13), 100%); padding: clamp(4px, 0.9dvh, 7px); }
+    .cover .hero img { object-fit: cover; object-position: 50% 32%; }
+    .cover-copy h1 { font-size: clamp(40px, 7dvh, 56px); }
+    .countdown { margin: clamp(4px, 1dvh, 8px) auto clamp(2px, 0.8dvh, 6px); }
+    .cover .planning { margin-top: clamp(4px, 1dvh, 10px); }
+    .cover .ask p { font-size: clamp(23px, 3.8dvh, 29px); margin-bottom: clamp(4px, 1dvh, 8px); }
+    @media (min-width: 560px) and (max-height: 900px) {
+      .cover .mat { max-width: 300px; }
+    }
+    @media (max-height: 760px) {
+      .crest .sprig { width: 74px; height: 26px; }
+      .vine { width: 54px; height: 78px; }
+      .sea-line { height: 10px; }
+      .sea-line svg { height: 10px; }
+      .cd-unit { min-width: 52px; padding: 4px 3px 3px; }
+      .cd-num { font-size: 20px; }
+      .cd-lbl { font-size: 8.5px; margin-top: 2px; }
+      .lockup .date { font-size: 15px; }
+      .lockup .venue { font-size: 19px; }
+      .divider { margin: 0; }
+      .divider svg { width: 92px; height: 26px; }
+      .cover .planning { min-height: 34px; padding: 5px 16px; font-size: 15px; }
+      .cover .ask .btn { min-height: 44px; }
+    }
+    @media (max-height: 680px) {
+      .crest-kicker { font-size: 11px; }
+      .cover .mat { max-width: min(250px, calc((100dvh - 312px) * 1.13)); }
+      .cover-copy h1 { font-size: 40px; }
+      .cd-unit { min-width: 48px; }
+      .cd-num { font-size: 18px; }
+      .lockup { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 8px; }
+      .lockup .divider { display: none; }
+      .lockup .date::after { content: " ·"; }
+      .lockup .venue { font-size: 18px; }
+      .cover .ask .btn { min-height: 42px; }
+    }
   </style>
 </head>
 <body>
@@ -794,7 +879,7 @@
     const IMAGEN_PORTADA = "imagen1-portada.jpg";
     const IMAGEN_AVATAR = "imagen-avatar.jpg";
     const IMAGEN_PLANNING = "imagen2-planning.jpg";
-    const WEBHOOK_URL = "";
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwjccdWkKus_vk33AZwBRihxUs9nILQqN1HSn9cQGL87gxdtadLLxxZztKrf_FO6Uk8cg/exec";
 
     // Dirección pública de Bodegas Laureatus, en Meis. Cámbiala si hace falta.
     const EVENTO = {
@@ -1090,6 +1175,12 @@
       bindImages(stage);
       const log = document.getElementById("log");
       if (log) log.scrollTop = log.scrollHeight;
+      if (log) {
+        const toEnd = () => window.scrollTo(0, document.scrollingElement.scrollHeight);
+        requestAnimationFrame(toEnd);
+        setTimeout(toEnd, 120);
+        setTimeout(toEnd, 500);
+      }
       if (!typing && !modal) {
         const focus = stage.querySelector("[data-autofocus]");
         if (focus) focus.focus();
@@ -1183,6 +1274,33 @@
       </svg>`;
     }
 
+    const BODA_INICIO = new Date("2027-09-18T12:45:00+02:00").getTime();
+    function countdownParts() {
+      const ms = BODA_INICIO - Date.now();
+      if (ms <= 0) return null;
+      const t = Math.floor(ms / 1000);
+      return { d: Math.floor(t / 86400), h: Math.floor(t / 3600) % 24, m: Math.floor(t / 60) % 60, s: t % 60 };
+    }
+    function countdownHTML() {
+      const p = countdownParts();
+      if (!p) return '<div class="countdown done" role="timer">¡Hoy nos casamos!</div>';
+      const pad = (n) => String(n).padStart(2, "0");
+      const unit = (k, v, l) => '<div class="cd-unit"><span class="cd-num" data-cd="' + k + '">' + v + '</span><span class="cd-lbl">' + l + '</span></div>';
+      return '<div class="countdown" role="timer" aria-label="Cuenta atrás para la boda">' + unit("d", p.d, "Días") + unit("h", pad(p.h), "Horas") + unit("m", pad(p.m), "Min") + unit("s", pad(p.s), "Seg") + '</div>';
+    }
+    setInterval(() => {
+      const box = document.querySelector(".countdown");
+      if (!box) return;
+      const p = countdownParts();
+      if (!p) { box.outerHTML = countdownHTML(); return; }
+      const pad = (n) => String(n).padStart(2, "0");
+      const vals = { d: String(p.d), h: pad(p.h), m: pad(p.m), s: pad(p.s) };
+      box.querySelectorAll("[data-cd]").forEach((el) => {
+        const v = vals[el.getAttribute("data-cd")];
+        if (el.textContent !== v) el.textContent = v;
+      });
+    }, 1000);
+
     function coverHTML() {
       return `
         <section class="cover screen">
@@ -1209,6 +1327,7 @@
             <div class="sea-line" aria-hidden="true"><svg viewBox="0 0 280 16" preserveAspectRatio="none"><path d="M0 10Q20 2 40 10t40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#2C8299" stroke-width="1.6"/><path d="M0 13Q20 7 40 13t40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#DFA844" stroke-width="1.1" opacity=".85"/></svg></div>
             <div class="cover-copy">
               <h1>${e(EVENTO.nombres)}</h1>
+              ${countdownHTML()}
               <div class="lockup">
                 <p class="date">${e(EVENTO.fecha)}</p>
                 <div class="divider" aria-hidden="true">${grapeSprig()}</div>
@@ -1537,7 +1656,7 @@
       try {
         const payload = buildNoPayload();
         const signature = signatureOf(payload);
-        if (state.sentSignature !== signature || state.delivery === "error") {
+        if (state.sentSignature !== signature || state.delivery !== "ok") {
           await deliver(payload);
           if (state.delivery !== "error") state.sentSignature = signature;
         }
@@ -1610,7 +1729,7 @@
       try {
         const payload = buildSiPayload();
         const signature = signatureOf(payload);
-        if (state.sentSignature !== signature || state.delivery === "error") {
+        if (state.sentSignature !== signature || state.delivery !== "ok") {
           await deliver(payload);
           if (state.delivery !== "error") state.sentSignature = signature;
         }
@@ -1801,7 +1920,7 @@
                 <img src="${e(IMAGEN_PLANNING)}" alt="Planning de la boda" data-fallback>
                 <div class="fallback">
                   <p class="mono">Brindis a la vista</p>
-                  <p>El planning de la bodega y el mar todavía está en la barrica. En cuanto esté la imagen, brindamos aquí. Mientras, el horario:</p>
+                  <p>El planning de la boda aún está en la barrica, pero os dejamos ver los horarios orientativos</p>
                   ${scheduleBlock()}
                   <p class="where">${e(EVENTO.direccion)}</p>
                 </div>
@@ -1853,7 +1972,9 @@
       bindImages(modalRoot);
       app.inert = true;
       const focus = modalRoot.querySelector("[data-initial-focus]");
-      if (focus) focus.focus();
+      if (focus) focus.focus({ preventScroll: true });
+      const sheetEl = modalRoot.querySelector(".sheet");
+      if (sheetEl) { sheetEl.scrollTop = 0; requestAnimationFrame(() => { sheetEl.scrollTop = 0; }); }
     }
 
     function onStageClick(ev) {
@@ -1906,8 +2027,7 @@
       const sync = () => {
         const vv = window.visualViewport;
         if (!vv || vv.height < 200) return;
-        app.style.height = Math.round(vv.height) + "px";
-        app.style.top = Math.round(vv.offsetTop) + "px";
+        app.style.minHeight = Math.round(vv.height) + "px";
       };
       window.visualViewport.addEventListener("resize", sync);
       window.visualViewport.addEventListener("scroll", sync);
@@ -1950,6 +2070,8 @@
     bindViewport();
     bindCouple(document);
     render();
+    // Respuesta guardada solo en el móvil (antes de conectar la hoja): se envía ahora.
+    if ((state.step === "final" || state.step === "no-thanks") && state.delivery !== "ok" && configuredWebhook()) retryDelivery();
   </script>
 </body>
 <!--
