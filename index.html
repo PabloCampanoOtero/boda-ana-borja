@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#FBF8F1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Confirma tu asistencia a la boda de Ana y Borja. 18 de septiembre de 2027 · Finca Laureatus.">
+  <meta name="description" content="Confirma tu asistencia a la boda de Ana y Borja. 18 de septiembre de 2027 · Bodega Laureatus.">
   <meta property="og:title" content="Ana y Borja">
-  <meta property="og:description" content="18 de septiembre de 2027 · Finca Laureatus. Confirma tu asistencia.">
+  <meta property="og:description" content="18 de septiembre de 2027 · Bodega Laureatus. Confirma tu asistencia.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <!-- Cuando publiques, puedes poner aquí la URL absoluta de la portada para la vista previa de WhatsApp. -->
@@ -16,7 +16,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23FAF8F5' width='64' height='64' rx='12'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia' font-size='20' fill='%233E4A2C'%3EA%26B%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!--
     ANTES DE PUBLICAR
     1. Sustituye imagen1-portada.jpg por la foto real de portada (mismo nombre, junto a este archivo).
@@ -849,9 +849,660 @@
       .lockup .venue { font-size: 18px; }
       .cover .ask .btn { min-height: 42px; }
     }
+
+    /* ===== Sobre doblado + Invitación abierta (Papel algodón borde barbado) + Horario 12:45–19:30 ===== */
+    .app.is-cover .topbar { display: none; }
+    .app.is-cover {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 253, 248, 0.72), transparent 60%),
+        linear-gradient(180deg, #EFEAE0 0%, #E5DDD0 100%);
+    }
+
+    /* Cold-pressed cotton rag paper texture */
+    .cotton-paper {
+      position: relative;
+      background-color: #FAF6EE;
+      background-image:
+        radial-gradient(ellipse at 25% 18%, rgba(255, 253, 249, 0.85), transparent 58%),
+        radial-gradient(ellipse at 80% 85%, rgba(235, 226, 208, 0.55), transparent 62%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+    }
+
+    /* Screen 1: Folded Invitation Envelope */
+    .envelope-screen {
+      flex: 1 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 252, 246, 0.65), transparent 50%),
+        radial-gradient(circle at 85% 85%, rgba(162, 176, 151, 0.22), transparent 50%),
+        linear-gradient(170deg, #EFEAE1 0%, #E6DFD2 100%);
+    }
+    .envelope-kicker {
+      font-family: "Cormorant Garamond", var(--serif);
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #5C6B5B;
+      margin: 0 0 18px;
+      text-align: center;
+      opacity: 0.92;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .envelope-scene {
+      position: relative;
+      width: min(352px, 100%);
+      padding: 14px 4px 18px;
+      background: none;
+      border: 0;
+      display: block;
+      text-align: center;
+      perspective: 1400px;
+      -webkit-perspective: 1400px;
+      cursor: pointer;
+    }
+    .envelope-scene:focus-visible {
+      outline: 2px solid #8E9E82;
+      outline-offset: 8px;
+      border-radius: 12px;
+    }
+
+    /* Sage-green envelope peeking behind folded card (inspired by Reprotel photo) */
+    .sage-envelope {
+      position: absolute;
+      inset: 2px 12px 24px 0;
+      border-radius: 4px;
+      background: linear-gradient(155deg, #AAB69E 0%, #98A68C 52%, #8A987E 100%);
+      transform: rotate(-5.2deg) translate(-4px, -6px);
+      box-shadow:
+        0 18px 36px rgba(45, 54, 42, 0.18),
+        0 4px 10px rgba(45, 54, 42, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.85s cubic-bezier(0.32, 0.08, 0.24, 1), opacity 0.65s ease;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .sage-envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, transparent 45%, rgba(42,52,38,0.12) 100%);
+    }
+    .sage-envelope::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(0,0,0,0.03));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(58, 70, 54, 0.12);
+    }
+
+    /* 3D Folded Cream Card */
+    .folded-card {
+      position: relative;
+      width: 100%;
+      border-radius: 3px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transform: rotate(1.1deg);
+      box-shadow:
+        0 20px 42px rgba(56, 48, 36, 0.18),
+        0 6px 14px rgba(56, 48, 36, 0.10);
+      transition: transform 0.7s cubic-bezier(0.32, 0.08, 0.24, 1), box-shadow 0.7s ease;
+    }
+
+    /* Inner Invitation Sheet revealed as flaps unfold */
+    .card-inside {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 3px;
+      padding: 16px 14px;
+      min-height: 318px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: inset 0 0 0 1px rgba(44, 68, 55, 0.08);
+      transform: scale(0.97);
+      opacity: 0.92;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.6s ease 0.15s;
+    }
+    .card-inside img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .card-inside-top { max-width: 92%; }
+    .card-inside-hor { max-width: 94%; opacity: 0.9; }
+
+    /* Top Folded Flap (hinges upward along top edge) */
+    .flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 75%;
+      z-index: 3;
+      transform-origin: top center;
+      -webkit-transform-origin: top center;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transform: rotateX(0deg);
+      transition: transform 0.88s cubic-bezier(0.32, 0.08, 0.24, 1) 0.14s;
+      will-change: transform;
+    }
+    .flap-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 3px 3px 1px 1px;
+    }
+    .flap-top .flap-front {
+      background:
+        linear-gradient(180deg, #FDFBF6 0%, #FAF6EC 88%, #F4EFE3 100%);
+      padding: 18px 16px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 3px 8px rgba(68, 56, 40, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -1px 0 rgba(120, 108, 88, 0.18);
+      border-bottom: 1px solid rgba(132, 118, 96, 0.22);
+    }
+    .flap-top .flap-back {
+      background: linear-gradient(180deg, #F3EEE2 0%, #FAF7F0 100%);
+      transform: rotateX(180deg);
+      box-shadow: inset 0 8px 20px rgba(60, 50, 35, 0.08);
+    }
+    .flap-watercolor {
+      width: 90%;
+      max-width: 286px;
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+      margin: 0 auto 4px;
+      filter: contrast(1.03);
+    }
+    .flap-names {
+      font-family: "Cormorant Garamond", var(--serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      color: #2E4438;
+      margin: 2px 0 0;
+    }
+
+    /* Bottom Folded Flap (hinges downward along bottom edge) */
+    .flap-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 25.5%;
+      z-index: 2;
+      transform-origin: bottom center;
+      -webkit-transform-origin: bottom center;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transform: rotateX(0deg);
+      transition: transform 0.84s cubic-bezier(0.32, 0.08, 0.24, 1) 0.2s;
+      will-change: transform;
+    }
+    .flap-bottom .flap-front {
+      background: linear-gradient(180deg, #F5F0E4 0%, #FAF6EC 32%, #FCF9F2 100%);
+      border-radius: 0 0 3px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 22px 14px 13px;
+      box-shadow:
+        inset 0 6px 10px -6px rgba(68, 56, 40, 0.14),
+        inset 0 -1px 0 rgba(120, 108, 88, 0.14);
+    }
+    .flap-bottom .flap-back {
+      background: linear-gradient(0deg, #F2ECE0 0%, #FAF7F0 100%);
+      transform: rotateX(180deg);
+      border-radius: 0 0 3px 3px;
+    }
+    .flap-date {
+      font-family: "Cormorant Garamond", var(--serif);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #6B7769;
+      margin: 0;
+    }
+
+    /* Gold Wax Seal centered on fold crease */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 75%;
+      width: 72px;
+      height: 72px;
+      margin-left: -36px;
+      margin-top: -36px;
+      z-index: 6;
+      border-radius: 52% 48% 51% 49% / 49% 52% 48% 51%;
+      background:
+        radial-gradient(circle at 32% 28%, #F4DC96 0%, #D9AE4E 28%, #BA8B2C 66%, #8F6417 100%);
+      box-shadow:
+        0 6px 14px rgba(58, 40, 12, 0.34),
+        0 2px 4px rgba(58, 40, 12, 0.22),
+        inset 0 2px 3px rgba(255, 245, 205, 0.65),
+        inset 0 -3px 5px rgba(102, 68, 12, 0.55);
+      display: grid;
+      place-items: center;
+      padding: 6px;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      animation: sealGlow 3.2s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(114, 76, 14, 0.35);
+      box-shadow:
+        inset 0 1px 2px rgba(96, 62, 10, 0.35),
+        0 1px 0 rgba(255, 240, 192, 0.45);
+      pointer-events: none;
+    }
+    .wax-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      position: relative;
+      z-index: 1;
+      opacity: 0.92;
+      filter: drop-shadow(0 1px 0 rgba(255, 238, 186, 0.6));
+    }
+    @keyframes sealGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+
+    .envelope-hint {
+      margin: 18px 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #546455;
+      background: rgba(255, 252, 246, 0.72);
+      border: 1px solid rgba(138, 152, 126, 0.32);
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(56, 48, 36, 0.06);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .envelope-hint-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #C49739;
+      box-shadow: 0 0 0 3px rgba(196, 151, 57, 0.22);
+    }
+
+    /* 3D Paper Unfolding Opening State */
+    .envelope-screen.is-opening .envelope-kicker,
+    .envelope-screen.is-opening .envelope-hint {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    .envelope-screen.is-opening .wax-seal {
+      animation: none;
+      transform: scale(1.12) translateY(-6px);
+      opacity: 0;
+    }
+    .envelope-screen.is-opening .sage-envelope {
+      transform: rotate(-9deg) translate(-16px, 14px) scale(0.95);
+      opacity: 0.25;
+    }
+    .envelope-screen.is-opening .folded-card {
+      transform: rotate(0deg) scale(1.03);
+      box-shadow: 0 26px 54px rgba(45, 54, 42, 0.16);
+    }
+    .envelope-screen.is-opening .flap-top {
+      transform: rotateX(165deg);
+    }
+    .envelope-screen.is-opening .flap-bottom {
+      transform: rotateX(-160deg);
+    }
+    .envelope-screen.is-opening .card-inside {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* Screen 2: Opened Invitation (Deckled Cotton Paper + Countdown + Custom 12:45–19:30 Schedule + Confirmar) */
+    .invite-open {
+      flex: 1 0 auto;
+      padding: max(12px, env(safe-area-inset-top)) 10px max(26px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 252, 246, 0.55), transparent 50%),
+        linear-gradient(180deg, #EFEAE0 0%, #E5DDD0 100%);
+      animation: unfoldIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes unfoldIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: none; }
+    }
+    /* Wrapper applies contour-following drop-shadow around the deckled clip-path */
+    .deckle-shadow-wrap {
+      width: 100%;
+      filter:
+        drop-shadow(0 16px 26px rgba(52, 44, 32, 0.14))
+        drop-shadow(0 2px 6px rgba(52, 44, 32, 0.08));
+    }
+    .invite-sheet {
+      clip-path: url(#deckle-sheet);
+      -webkit-clip-path: url(#deckle-sheet);
+      padding: 24px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .invite-slice {
+      width: 100%;
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+    .invite-slice.watercolor {
+      width: 96%;
+      margin: 4px auto 0;
+    }
+
+    /* Countdown harmoniously integrated above horarios on cotton paper */
+    .invite-countdown-wrap {
+      width: 100%;
+      margin: 14px 0 12px;
+      padding: 11px 6px;
+      border-top: 1px solid rgba(46, 68, 56, 0.13);
+      border-bottom: 1px solid rgba(46, 68, 56, 0.13);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .invite-countdown-label {
+      font-family: "Cormorant Garamond", var(--serif);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #657668;
+      margin: 0;
+    }
+    .invite-open .countdown {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    .invite-open .cd-unit {
+      min-width: 60px;
+      padding: 7px 6px 6px;
+      border-radius: 10px;
+      background: rgba(242, 236, 224, 0.72);
+      border: 1px solid rgba(46, 68, 56, 0.14);
+      box-shadow: none;
+    }
+    .invite-open .cd-num {
+      font-family: "Cormorant Garamond", var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      color: #2A4336;
+      line-height: 1;
+    }
+    .invite-open .cd-lbl {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: #68786A;
+      margin-top: 3px;
+    }
+
+    /* Artisan HTML/CSS/SVG Schedule (12:45 – 19:30) matching invitation style */
+    .inv-schedule {
+      width: 100%;
+      margin: 10px 0 8px;
+      padding: 4px 2px 2px;
+      text-align: center;
+    }
+    .inv-schedule-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2px;
+      align-items: start;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .inv-schedule-grid::before {
+      content: "";
+      position: absolute;
+      left: 3%;
+      right: 3%;
+      top: 40px;
+      height: 1px;
+      background: rgba(42, 67, 54, 0.58);
+      pointer-events: none;
+    }
+    .inv-sched-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+    }
+    .inv-sched-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: #2A4336;
+      margin-bottom: 2px;
+    }
+    .inv-sched-icon svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+    .inv-sched-tick {
+      width: 1px;
+      height: 9px;
+      background: #2A4336;
+      margin: 0 0 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .inv-sched-title {
+      font-family: "Cormorant Garamond", var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(12.5px, 3.5vw, 15.5px);
+      line-height: 1.1;
+      color: #243E2C;
+      white-space: nowrap;
+    }
+    .inv-sched-time {
+      font-family: "Cormorant Garamond", var(--serif);
+      font-weight: 600;
+      font-size: clamp(10.5px, 3vw, 13px);
+      line-height: 1.25;
+      color: #354F41;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .inv-sched-closing {
+      font-family: "Cormorant Garamond", var(--serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 25px;
+      line-height: 1.15;
+      color: #243E2C;
+      margin: 12px 0 4px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Confirmar asistencia Sí / No directly below watercolor */
+    .invite-ask {
+      width: 100%;
+      margin-top: 14px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(46, 68, 56, 0.13);
+      text-align: center;
+    }
+    .invite-ask-title {
+      font-family: "Cormorant Garamond", var(--serif);
+      font-style: italic;
+      font-size: 28px;
+      font-weight: 500;
+      color: #2A4336;
+      margin: 0 0 12px;
+      line-height: 1.1;
+    }
+    .invite-ask .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .invite-ask .btn {
+      min-height: 50px;
+      font-size: 17px;
+      font-weight: 600;
+      border-radius: 999px;
+    }
+    .invite-ask .btn.solid {
+      background: linear-gradient(135deg, #355847, #264235);
+      border-color: #264235;
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(38, 66, 53, 0.22);
+    }
+    .invite-ask .btn.line {
+      background: rgba(255, 252, 246, 0.88);
+      border: 1.5px solid rgba(42, 67, 54, 0.34);
+      color: #2A4336;
+    }
+    .invite-contacts {
+      width: 100%;
+      margin-top: 18px;
+      padding: 10px 6px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      color: #556458;
+      border-top: 1px solid rgba(46, 68, 56, 0.08);
+    }
+    .invite-contacts strong {
+      display: block;
+      font-family: "Cormorant Garamond", var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      font-weight: 600;
+      color: #2A4336;
+    }
+    .invite-contacts a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .invite-contacts .right { text-align: right; }
+
+    /* Screen 4: Final Screen & Planning Modal showing artisan cotton-paper invitation with 12:45–19:30 */
+    .final-planning-card {
+      width: 100%;
+      margin: 14px 0 12px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      display: block;
+      text-align: left;
+    }
+    .planning-sheet {
+      clip-path: url(#deckle-sheet);
+      -webkit-clip-path: url(#deckle-sheet);
+      padding: 20px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .planning-frame {
+      height: auto !important;
+      aspect-ratio: auto !important;
+      background: transparent !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+      border: 0 !important;
+      margin: 0 10px 16px !important;
+    }
+    @media (max-height: 680px) {
+      .envelope-kicker { margin-bottom: 12px; }
+      .card-inside { min-height: 290px; }
+      .flap-names { font-size: 27px; }
+      .wax-seal { width: 66px; height: 66px; margin-left: -33px; margin-top: -33px; }
+      .envelope-hint { margin-top: 14px; }
+    }
+
+    .inv-head { width: 100%; text-align: center; color: #1F3A2B; padding: 2px 4px 0; }
+    .inv-head p { margin: 0; }
+    .inv-head-names { font-family: "Pinyon Script", cursive; font-size: 46px; line-height: 1.15; }
+    .inv-head-line, .inv-head-place { font-family: "Cormorant Garamond", var(--serif); font-style: italic; font-size: 14.5px; line-height: 1.35; color: #2E4A3A; margin-top: 4px !important; }
+    .inv-head-place { font-size: 13px; }
+    .inv-head-date { font-family: "Pinyon Script", cursive; font-size: 25px; line-height: 1.2; margin-top: 8px !important; }
+    .card-inside .inv-head-names { font-size: 34px; } .card-inside .inv-head-date { font-size: 19px; } .card-inside .inv-head-line, .card-inside .inv-head-place { font-size: 11px; }
+    .wax-seal { background: radial-gradient(circle at 32% 28%, #C9CE8E 0%, #8D9650 26%, #66702F 62%, #3F4719 100%) !important;
+      box-shadow: 0 6px 14px rgba(36, 42, 14, 0.36), 0 2px 4px rgba(36, 42, 14, 0.24), inset 0 2px 3px rgba(235, 240, 190, 0.55), inset 0 -3px 6px rgba(34, 40, 10, 0.6) !important; padding: 9px !important; }
+    .wax-seal::before { border-color: rgba(40, 46, 14, 0.4) !important; box-shadow: inset 0 1px 2px rgba(30, 36, 8, 0.45), 0 1px 0 rgba(225, 232, 170, 0.4) !important; }
+    .wax-seal img { opacity: 0.88 !important; filter: drop-shadow(0 1px 0 rgba(222, 228, 168, 0.55)) drop-shadow(0 -1px 0 rgba(30, 34, 8, 0.5)) !important; }
+    /* v5: sello dorado + letra grande + scroll táctil libre */
+    .wax-seal { background: radial-gradient(circle at 32% 28%, #F4DC96 0%, #D9AE4E 28%, #BA8B2C 66%, #8F6417 100%) !important;
+      box-shadow: 0 6px 14px rgba(58, 40, 12, 0.34), 0 2px 4px rgba(58, 40, 12, 0.22), inset 0 2px 3px rgba(255, 245, 205, 0.65), inset 0 -3px 5px rgba(102, 68, 12, 0.55) !important; }
+    .wax-seal::before { border-color: rgba(114, 76, 14, 0.35) !important; box-shadow: inset 0 1px 2px rgba(96, 62, 10, 0.35), 0 1px 0 rgba(255, 240, 192, 0.45) !important; }
+    .wax-seal img { opacity: 0.9 !important; filter: sepia(1) saturate(2.2) hue-rotate(-12deg) brightness(0.62) drop-shadow(0 1px 0 rgba(255, 236, 180, 0.7)) drop-shadow(0 -1px 0 rgba(80, 52, 8, 0.55)) !important; }
+    html { overflow-x: hidden; overflow-y: auto; }
+    html, body, .app, #stage, .cover, .invite-open, .final { touch-action: pan-y pinch-zoom; }
+    .envelope-screen { overflow-x: clip; overflow-y: visible; }
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="deckle-sheet" clipPathUnits="objectBoundingBox">
+        <polygon points="0.0130,0.0104 0.0304,0.0107 0.0478,0.0107 0.0652,0.0108 0.0826,0.0071 0.1000,0.0048 0.1174,0.0059 0.1348,0.0050 0.1521,0.0059 0.1695,0.0087 0.1869,0.0066 0.2043,0.0057 0.2217,0.0084 0.2391,0.0082 0.2565,0.0096 0.2739,0.0134 0.2913,0.0113 0.3087,0.0086 0.3261,0.0091 0.3435,0.0065 0.3609,0.0057 0.3782,0.0085 0.3956,0.0071 0.4130,0.0052 0.4304,0.0059 0.4478,0.0048 0.4652,0.0055 0.4826,0.0094 0.5000,0.0106 0.5174,0.0108 0.5348,0.0109 0.5522,0.0090 0.5696,0.0084 0.5870,0.0092 0.6044,0.0089 0.6218,0.0090 0.6391,0.0075 0.6565,0.0046 0.6739,0.0044 0.6913,0.0048 0.7087,0.0056 0.7261,0.0091 0.7435,0.0097 0.7609,0.0081 0.7783,0.0095 0.7957,0.0093 0.8131,0.0086 0.8305,0.0118 0.8479,0.0116 0.8652,0.0080 0.8826,0.0079 0.9000,0.0058 0.9174,0.0032 0.9348,0.0064 0.9522,0.0077 0.9696,0.0060 0.9870,0.0078 0.9860,0.0192 0.9847,0.0304 0.9791,0.0415 0.9800,0.0527 0.9811,0.0639 0.9845,0.0751 0.9849,0.0863 0.9840,0.0975 0.9868,0.1086 0.9873,0.1198 0.9890,0.1310 0.9849,0.1422 0.9852,0.1534 0.9866,0.1645 0.9898,0.1757 0.9917,0.1869 0.9903,0.1981 0.9931,0.2093 0.9933,0.2205 0.9949,0.2316 0.9899,0.2428 0.9865,0.2540 0.9849,0.2652 0.9846,0.2764 0.9852,0.2875 0.9818,0.2987 0.9836,0.3099 0.9843,0.3211 0.9876,0.3323 0.9855,0.3435 0.9828,0.3546 0.9826,0.3658 0.9827,0.3770 0.9852,0.3882 0.9829,0.3994 0.9854,0.4105 0.9877,0.4217 0.9929,0.4329 0.9942,0.4441 0.9921,0.4553 0.9921,0.4665 0.9907,0.4776 0.9921,0.4888 0.9875,0.5000 0.9861,0.5112 0.9855,0.5224 0.9880,0.5335 0.9896,0.5447 0.9865,0.5559 0.9863,0.5671 0.9843,0.5783 0.9859,0.5895 0.9821,0.6006 0.9797,0.6118 0.9792,0.6230 0.9815,0.6342 0.9860,0.6454 0.9855,0.6565 0.9880,0.6677 0.9886,0.6789 0.9927,0.6901 0.9918,0.7013 0.9892,0.7125 0.9879,0.7236 0.9878,0.7348 0.9913,0.7460 0.9895,0.7572 0.9902,0.7684 0.9894,0.7795 0.9920,0.7907 0.9916,0.8019 0.9873,0.8131 0.9844,0.8243 0.9811,0.8355 0.9832,0.8466 0.9809,0.8578 0.9809,0.8690 0.9808,0.8802 0.9845,0.8914 0.9882,0.9025 0.9869,0.9137 0.9869,0.9249 0.9849,0.9361 0.9882,0.9473 0.9874,0.9585 0.9871,0.9696 0.9870,0.9808 0.9894,0.9920 0.9696,0.9913 0.9522,0.9929 0.9348,0.9917 0.9174,0.9931 0.9000,0.9928 0.8826,0.9919 0.8652,0.9947 0.8479,0.9957 0.8305,0.9946 0.8131,0.9938 0.7957,0.9912 0.7783,0.9889 0.7609,0.9895 0.7435,0.9899 0.7261,0.9909 0.7087,0.9916 0.6913,0.9901 0.6739,0.9903 0.6565,0.9917 0.6391,0.9923 0.6218,0.9953 0.6044,0.9968 0.5870,0.9941 0.5696,0.9934 0.5522,0.9925 0.5348,0.9898 0.5174,0.9915 0.5000,0.9928 0.4826,0.9897 0.4652,0.9897 0.4478,0.9899 0.4304,0.9877 0.4130,0.9907 0.3956,0.9945 0.3782,0.9936 0.3609,0.9947 0.3435,0.9952 0.3261,0.9919 0.3087,0.9926 0.2913,0.9945 0.2739,0.9928 0.2565,0.9925 0.2391,0.9916 0.2217,0.9881 0.2043,0.9878 0.1869,0.9897 0.1695,0.9905 0.1521,0.9926 0.1348,0.9935 0.1174,0.9923 0.1000,0.9926 0.0826,0.9932 0.0652,0.9940 0.0478,0.9959 0.0304,0.9947 0.0130,0.9926 0.0135,0.9808 0.0163,0.9696 0.0156,0.9585 0.0145,0.9473 0.0143,0.9361 0.0155,0.9249 0.0200,0.9137 0.0182,0.9025 0.0173,0.8914 0.0134,0.8802 0.0136,0.8690 0.0120,0.8578 0.0082,0.8466 0.0062,0.8355 0.0051,0.8243 0.0100,0.8131 0.0102,0.8019 0.0115,0.7907 0.0103,0.7795 0.0122,0.7684 0.0142,0.7572 0.0120,0.7460 0.0113,0.7348 0.0096,0.7236 0.0146,0.7125 0.0161,0.7013 0.0179,0.6901 0.0176,0.6789 0.0186,0.6677 0.0212,0.6565 0.0183,0.6454 0.0159,0.6342 0.0105,0.6230 0.0116,0.6118 0.0111,0.6006 0.0105,0.5895 0.0095,0.5783 0.0091,0.5671 0.0131,0.5559 0.0120,0.5447 0.0114,0.5335 0.0072,0.5224 0.0081,0.5112 0.0094,0.5000 0.0096,0.4888 0.0104,0.4776 0.0106,0.4665 0.0167,0.4553 0.0186,0.4441 0.0203,0.4329 0.0174,0.4217 0.0169,0.4105 0.0177,0.3994 0.0157,0.3882 0.0144,0.3770 0.0107,0.3658 0.0139,0.3546 0.0148,0.3435 0.0158,0.3323 0.0130,0.3211 0.0108,0.3099 0.0118,0.2987 0.0094,0.2875 0.0083,0.2764 0.0039,0.2652 0.0063,0.2540 0.0089,0.2428 0.0120,0.2316 0.0130,0.2205 0.0128,0.2093 0.0168,0.1981 0.0169,0.1869 0.0176,0.1757 0.0133,0.1645 0.0135,0.1534 0.0152,0.1422 0.0166,0.1310 0.0174,0.1198 0.0151,0.1086 0.0179,0.0975 0.0175,0.0863 0.0174,0.0751 0.0120,0.0639 0.0087,0.0527 0.0084,0.0415 0.0077,0.0304 0.0085,0.0192" />
+      </clipPath>
+      <clipPath id="deckle-flap-left" clipPathUnits="objectBoundingBox">
+        <polygon points="0.0040,0.0125 0.0310,0.0134 0.0580,0.0165 0.0850,0.0108 0.1120,0.0083 0.1390,0.0073 0.1660,0.0096 0.1930,0.0084 0.2200,0.0077 0.2470,0.0119 0.2740,0.0155 0.3010,0.0170 0.3280,0.0118 0.3550,0.0123 0.3820,0.0105 0.4090,0.0110 0.4360,0.0047 0.4630,0.0071 0.4900,0.0090 0.5170,0.0146 0.5440,0.0117 0.5710,0.0130 0.5980,0.0133 0.6250,0.0147 0.6520,0.0100 0.6790,0.0068 0.7060,0.0082 0.7330,0.0108 0.7600,0.0120 0.7870,0.0099 0.8140,0.0137 0.8410,0.0144 0.8680,0.0149 0.8950,0.0077 0.9220,0.0084 0.9490,0.0076 0.9760,0.0107 0.9843,0.0246 0.9724,0.0382 0.9682,0.0517 0.9697,0.0653 0.9656,0.0789 0.9663,0.0925 0.9696,0.1061 0.9781,0.1197 0.9707,0.1333 0.9702,0.1468 0.9693,0.1604 0.9754,0.1740 0.9712,0.1876 0.9781,0.2012 0.9866,0.2148 0.9920,0.2283 0.9871,0.2419 0.9838,0.2555 0.9846,0.2691 0.9763,0.2827 0.9714,0.2963 0.9698,0.3098 0.9786,0.3234 0.9731,0.3370 0.9726,0.3506 0.9696,0.3642 0.9723,0.3778 0.9627,0.3913 0.9622,0.4049 0.9683,0.4185 0.9766,0.4321 0.9787,0.4457 0.9817,0.4592 0.9898,0.4728 0.9861,0.4864 0.9813,0.5000 0.9759,0.5136 0.9833,0.5272 0.9789,0.5407 0.9798,0.5543 0.9791,0.5679 0.9841,0.5815 0.9740,0.5951 0.9665,0.6087 0.9641,0.6222 0.9652,0.6358 0.9635,0.6494 0.9646,0.6630 0.9766,0.6766 0.9794,0.6902 0.9797,0.7037 0.9750,0.7173 0.9822,0.7309 0.9779,0.7445 0.9784,0.7581 0.9795,0.7717 0.9903,0.7853 0.9880,0.7988 0.9835,0.8124 0.9806,0.8260 0.9776,0.8396 0.9696,0.8532 0.9612,0.8668 0.9675,0.8803 0.9696,0.8939 0.9721,0.9075 0.9685,0.9211 0.9768,0.9347 0.9728,0.9483 0.9703,0.9618 0.9678,0.9754 0.9783,0.9890 0.9490,0.9863 0.9220,0.9891 0.8950,0.9875 0.8680,0.9886 0.8410,0.9900 0.8140,0.9947 0.7870,0.9902 0.7600,0.9883 0.7330,0.9850 0.7060,0.9891 0.6790,0.9861 0.6520,0.9869 0.6250,0.9869 0.5980,0.9937 0.5710,0.9937 0.5440,0.9920 0.5170,0.9888 0.4900,0.9896 0.4630,0.9886 0.4360,0.9843 0.4090,0.9835 0.3820,0.9859 0.3550,0.9918 0.3280,0.9903 0.3010,0.9916 0.2740,0.9909 0.2470,0.9947 0.2200,0.9889 0.1930,0.9867 0.1660,0.9838 0.1390,0.9888 0.1120,0.9877 0.0850,0.9884 0.0580,0.9886 0.0310,0.9932 0.0040,0.9929 0.0048,0.9754 0.0042,0.9618 0.0039,0.9483 0.0037,0.9347 0.0050,0.9211 0.0052,0.9075 0.0052,0.8939 0.0055,0.8803 0.0056,0.8668 0.0048,0.8532 0.0031,0.8396 0.0033,0.8260 0.0029,0.8124 0.0030,0.7988 0.0025,0.7853 0.0039,0.7717 0.0038,0.7581 0.0034,0.7445 0.0027,0.7309 0.0034,0.7173 0.0036,0.7037 0.0036,0.6902 0.0045,0.6766 0.0057,0.6630 0.0061,0.6494 0.0050,0.6358 0.0052,0.6222 0.0046,0.6087 0.0042,0.5951 0.0030,0.5815 0.0040,0.5679 0.0041,0.5543 0.0040,0.5408 0.0032,0.5272 0.0034,0.5136 0.0030,0.5000 0.0021,0.4864 0.0023,0.4728 0.0032,0.4593 0.0044,0.4457 0.0042,0.4321 0.0052,0.4185 0.0054,0.4049 0.0054,0.3913 0.0040,0.3778 0.0045,0.3642 0.0047,0.3506 0.0048,0.3370 0.0044,0.3234 0.0049,0.3098 0.0048,0.2963 0.0034,0.2827 0.0026,0.2691 0.0023,0.2555 0.0028,0.2419 0.0021,0.2283 0.0032,0.2147 0.0040,0.2012 0.0048,0.1876 0.0038,0.1740 0.0042,0.1604 0.0043,0.1468 0.0044,0.1332 0.0041,0.1197 0.0051,0.1061 0.0060,0.0925 0.0055,0.0789 0.0049,0.0653 0.0044,0.0517 0.0042,0.0382 0.0026,0.0246" />
+      </clipPath>
+      <clipPath id="deckle-flap-right" clipPathUnits="objectBoundingBox">
+        <polygon points="0.0240,0.0089 0.0510,0.0122 0.0780,0.0161 0.1050,0.0168 0.1320,0.0115 0.1590,0.0111 0.1860,0.0097 0.2130,0.0108 0.2400,0.0053 0.2670,0.0080 0.2940,0.0099 0.3210,0.0157 0.3480,0.0120 0.3750,0.0126 0.4020,0.0117 0.4290,0.0136 0.4560,0.0088 0.4830,0.0066 0.5100,0.0080 0.5370,0.0121 0.5640,0.0133 0.5910,0.0114 0.6180,0.0138 0.6450,0.0143 0.6720,0.0141 0.6990,0.0069 0.7260,0.0072 0.7530,0.0070 0.7800,0.0110 0.8070,0.0078 0.8340,0.0116 0.8610,0.0138 0.8880,0.0181 0.9150,0.0134 0.9420,0.0110 0.9690,0.0096 0.9960,0.0104 0.9974,0.0246 0.9969,0.0382 0.9968,0.0517 0.9959,0.0653 0.9950,0.0789 0.9947,0.0925 0.9959,0.1061 0.9954,0.1197 0.9954,0.1333 0.9951,0.1468 0.9957,0.1604 0.9946,0.1740 0.9946,0.1876 0.9951,0.2012 0.9965,0.2148 0.9966,0.2283 0.9971,0.2419 0.9979,0.2555 0.9977,0.2691 0.9968,0.2827 0.9959,0.2963 0.9966,0.3098 0.9961,0.3234 0.9961,0.3370 0.9959,0.3506 0.9968,0.3642 0.9955,0.3778 0.9947,0.3913 0.9942,0.4049 0.9947,0.4185 0.9945,0.4321 0.9947,0.4457 0.9962,0.4592 0.9969,0.4728 0.9969,0.4864 0.9963,0.5000 0.9971,0.5136 0.9965,0.5272 0.9964,0.5407 0.9962,0.5543 0.9976,0.5679 0.9973,0.5815 0.9968,0.5951 0.9961,0.6087 0.9960,0.6222 0.9949,0.6358 0.9939,0.6494 0.9945,0.6630 0.9951,0.6766 0.9956,0.6902 0.9952,0.7037 0.9963,0.7173 0.9960,0.7309 0.9958,0.7445 0.9952,0.7581 0.9966,0.7717 0.9969,0.7853 0.9972,0.7988 0.9974,0.8124 0.9980,0.8260 0.9974,0.8396 0.9959,0.8532 0.9956,0.8668 0.9954,0.8803 0.9953,0.8939 0.9946,0.9075 0.9957,0.9211 0.9958,0.9347 0.9956,0.9483 0.9945,0.9618 0.9951,0.9754 0.9951,0.9890 0.9690,0.9837 0.9420,0.9884 0.9150,0.9864 0.8880,0.9880 0.8610,0.9876 0.8340,0.9946 0.8070,0.9940 0.7800,0.9922 0.7530,0.9878 0.7260,0.9888 0.6990,0.9877 0.6720,0.9847 0.6450,0.9838 0.6180,0.9868 0.5910,0.9924 0.5640,0.9912 0.5370,0.9914 0.5100,0.9900 0.4830,0.9934 0.4560,0.9881 0.4290,0.9863 0.4020,0.9837 0.3750,0.9897 0.3480,0.9891 0.3210,0.9901 0.2940,0.9890 0.2670,0.9932 0.2400,0.9919 0.2130,0.9881 0.1860,0.9847 0.1590,0.9859 0.1320,0.9885 0.1050,0.9868 0.0780,0.9884 0.0510,0.9905 0.0240,0.9961 0.0236,0.9754 0.0230,0.9618 0.0163,0.9483 0.0229,0.9347 0.0233,0.9211 0.0241,0.9075 0.0283,0.8939 0.0378,0.8803 0.0405,0.8668 0.0326,0.8532 0.0314,0.8396 0.0271,0.8260 0.0237,0.8124 0.0135,0.7988 0.0201,0.7853 0.0217,0.7717 0.0230,0.7581 0.0161,0.7445 0.0199,0.7309 0.0174,0.7173 0.0126,0.7037 0.0119,0.6902 0.0204,0.6766 0.0291,0.6630 0.0285,0.6494 0.0346,0.6358 0.0364,0.6222 0.0366,0.6087 0.0244,0.5951 0.0267,0.5815 0.0266,0.5679 0.0286,0.5543 0.0230,0.5408 0.0278,0.5272 0.0272,0.5136 0.0195,0.5000 0.0114,0.4864 0.0109,0.4728 0.0147,0.4593 0.0113,0.4457 0.0184,0.4321 0.0253,0.4185 0.0334,0.4049 0.0258,0.3913 0.0284,0.3778 0.0281,0.3642 0.0298,0.3506 0.0245,0.3370 0.0309,0.3234 0.0367,0.3098 0.0346,0.2963 0.0283,0.2827 0.0243,0.2691 0.0232,0.2555 0.0117,0.2419 0.0105,0.2283 0.0126,0.2147 0.0219,0.2012 0.0173,0.1876 0.0217,0.1740 0.0231,0.1604 0.0249,0.1468 0.0175,0.1332 0.0207,0.1197 0.0288,0.1061 0.0325,0.0925 0.0337,0.0789 0.0357,0.0653 0.0405,0.0517 0.0298,0.0382 0.0237,0.0246" />
+      </clipPath>
+    </defs>
+  </svg>
   <div class="app">
     <header class="topbar">
       <div class="header-left">
@@ -878,7 +1529,7 @@
     // Sustituye las imágenes o cambia estas rutas, y pega la URL /exec del Apps Script.
     const IMAGEN_PORTADA = "imagen1-portada.jpg";
     const IMAGEN_AVATAR = "imagen-avatar.jpg";
-    const IMAGEN_PLANNING = "";
+    const IMAGEN_PLANNING = "invitacion-planning.jpg";
     const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwjccdWkKus_vk33AZwBRihxUs9nILQqN1HSn9cQGL87gxdtadLLxxZztKrf_FO6Uk8cg/exec";
 
     // Dirección pública de Bodegas Laureatus, en Meis. Cámbiala si hace falta.
@@ -886,7 +1537,7 @@
       nombres: "Ana y Borja",
       fecha: "18 de septiembre de 2027",
       fechaLarga: "Sábado, 18 de septiembre de 2027",
-      lugar: "Finca Laureatus",
+      lugar: "Bodega Laureatus",
       direccion: "Saramagoso 13, Meis (Pontevedra)",
       maps: "https://www.google.com/maps/search/?api=1&query=Bodegas+Laureatus%2C+Saramagoso+13%2C+Meis"
     };
@@ -910,6 +1561,8 @@
     const STEPS = ["cover", "no-name", "no-thanks", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "final"];
     const ORDER = ["q2", "q3", "q4", "q5", "q6", "q7", "q8"];
     const CHAT_STEPS = new Set(["no-name", "q2", "q3", "q4", "q5", "q6", "q7", "q8"]);
+    let envelopeState = "closed";
+    let openTimer = 0;
 
     const QUESTIONS = {
       q2: {
@@ -1195,7 +1848,7 @@
     }
 
     function plainStep() {
-      if (state.step === "cover") return "Ana y Borja. 18 de septiembre de 2027. Finca Laureatus. ¿Vas a asistir?";
+      if (state.step === "cover") return "Ana y Borja. 18 de septiembre de 2027. Bodega Laureatus. ¿Vas a asistir?";
       if (state.step === "no-thanks") return "Gracias, " + state.answers.nombreNo.trim() + ".";
       if (state.step === "final") return "Información y horario de la boda.";
       if (state.step === "no-name") return "¿Cómo te llamas?";
@@ -1301,49 +1954,133 @@
       });
     }, 1000);
 
-    function coverHTML() {
+    function invitationScheduleHTML(opts) {
+      const compact = opts && opts.compact;
+      const icons = [
+        // 12:45 Llegada: stone arch
+        '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30V16a10 10 0 0 1 20 0v14"/><path d="M12.5 30V16.5a5.5 5.5 0 0 1 11 0V30"/><path d="M6 30h24"/><path d="M7 16h5.5M23.5 16H29M15.5 6.4h5"/></svg>',
+        // 13:00 Ceremonia: intertwined rings
+        '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="19" r="7.5"/><circle cx="22.5" cy="19" r="7.5"/><path d="M18.2 13.8a7.5 7.5 0 0 1 1.6 1.6"/></svg>',
+        // 14:00 Aperitivo: clinking champagne flutes
+        '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 8l3.6.9-1.9 9.2a3.3 3.3 0 0 1-3.9 2.5 3.3 3.3 0 0 1-2.5-3.9L12.2 8z"/><path d="M10.4 20.6l-1.5 7.4M6.5 27.6l5 1"/><path d="M23.8 8l-3.6.9 1.9 9.2a3.3 3.3 0 0 0 3.9 2.5 3.3 3.3 0 0 0 2.5-3.9L23.8 8z"/><path d="M25.6 20.6l1.5 7.4M29.5 27.6l-5 1"/><path d="M10.5 13.5l3.6.8M25.5 13.5l-3.6.8"/></svg>',
+        // 16:00 Comida: fork, plate, knife
+        '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="19" r="7.5"/><circle cx="18" cy="19" r="4.8" stroke-opacity="0.65"/><path d="M6.8 9v6.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2V9M9 9v19.5"/><path d="M28.8 9v19.5M28.8 9c1.9 1.6 2.2 6.8 1.5 9.8h-1.5"/></svg>',
+        // 19:30 Baile: disco ball & music notes
+        '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5v4"/><circle cx="18" cy="16" r="6.8"/><path d="M11.3 16h13.4M18 9.2v13.6M13.5 11.2c2.5 1.1 6.5 1.1 9 0M13.5 20.8c2.5-1.1 6.5-1.1 9 0"/><path d="M11.5 28v-4.5l4.2-1V27"/><circle cx="10.3" cy="28.3" r="1.2"/><circle cx="14.5" cy="27.3" r="1.2"/><path d="M23.5 28.5v-4.5l4-1V27.5"/><circle cx="22.3" cy="28.8" r="1.2"/><circle cx="26.3" cy="27.8" r="1.2"/></svg>'
+      ];
+      const items = HORARIO.map((item, i) => `
+        <li class="inv-sched-item">
+          <span class="inv-sched-icon" aria-hidden="true">${icons[i] || ""}</span>
+          <span class="inv-sched-tick" aria-hidden="true"></span>
+          <span class="inv-sched-title">${e(item.titulo)}</span>
+          <span class="inv-sched-time">${e(item.hora)} h</span>
+        </li>`).join("");
       return `
-        <section class="cover screen">
-          <div class="invite">
-            ${cornerVine("tl")}
-            ${cornerVine("tr")}
-            ${cornerVine("bl")}
-            ${cornerVine("br")}
-            <div class="crest">
-              ${grapeSprig()}
-              <p class="crest-kicker">Nos casamos</p>
-              ${grapeSprig("flip")}
+        <div class="inv-schedule" aria-label="Horario del día">
+          <ol class="inv-schedule-grid">${items}</ol>
+          
+        </div>`;
+    }
+
+    function planningInvitationHTML() {
+      return `
+        <div class="deckle-shadow-wrap">
+          <div class="planning-sheet cotton-paper">
+            <div class="inv-head"><p class="inv-head-names">Ana y Borja</p><p class="inv-head-line">Nos hace mucha ilusión que compartáis un día tan especial con nosotros.</p><p class="inv-head-date">Sábado, 18 de septiembre de 2027</p><p class="inv-head-place">Os esperamos en Bodega Laureatus, Saramagoso 13, Meis (Pontevedra).</p></div>
+            ${invitationScheduleHTML()}
+            <img class="invite-slice watercolor" src="acuarela-bodega.png" alt="Acuarela de Bodega Laureatus">
+            <div class="invite-contacts">
+              <div><strong>Ana</strong><a href="tel:+34626676144">626 676 144</a></div>
+              <div class="right"><strong>Borja</strong><a href="tel:+34697160455">697 160 455</a></div>
             </div>
-            <div class="mat">
-              <div class="frame hero">
-                <img src="${e(IMAGEN_PORTADA)}" alt="Ana y Borja" data-fallback fetchpriority="high">
-                <div class="fallback">
-                  ${grapeSprig()}
-                  <p class="mono">A <em>&</em> B</p>
-                  <p class="fallback-place">${e(EVENTO.lugar)}</p>
+          </div>
+        </div>`;
+    }
+
+    function openEnvelope() {
+      if (envelopeState !== "closed") return;
+      if (prefersReduce()) {
+        envelopeState = "open";
+        render();
+        window.scrollTo(0, 0);
+        return;
+      }
+      envelopeState = "opening";
+      const screen = stage.querySelector(".envelope-screen");
+      if (screen) screen.classList.add("is-opening");
+      clearTimeout(openTimer);
+      openTimer = setTimeout(() => {
+        envelopeState = "open";
+        if (state.step === "cover") {
+          render();
+          window.scrollTo(0, 0);
+        }
+      }, 980);
+    }
+
+    function envelopeHTML() {
+      return `
+        <section class="envelope-screen${envelopeState === "opening" ? " is-opening" : ""}">
+          <p class="envelope-kicker">Invitación de boda</p>
+          <button type="button" class="envelope-scene" data-action="open-envelope" aria-label="Abrir la invitación de boda de Ana y Borja">
+            <div class="sage-envelope" aria-hidden="true"></div>
+            <div class="folded-card">
+              <div class="card-inside" aria-hidden="true">
+                <div class="inv-head"><p class="inv-head-names">Ana y Borja</p><p class="inv-head-line">Nos hace mucha ilusión que compartáis un día tan especial con nosotros.</p><p class="inv-head-date">Sábado, 18 de septiembre de 2027</p><p class="inv-head-place">Os esperamos en Bodega Laureatus, Saramagoso 13, Meis (Pontevedra).</p></div>
+                <div class="card-inside-hor">${invitationScheduleHTML({ compact: true })}</div>
+              </div>
+              <div class="flap-top">
+                <div class="flap-face flap-front">
+                  <img class="flap-watercolor" src="acuarela-bodega.png" alt="Acuarela de Bodega Laureatus" fetchpriority="high">
+                  <p class="flap-names">A &amp; B</p>
+                </div>
+                <div class="flap-face flap-back" aria-hidden="true"></div>
+              </div>
+              <div class="flap-bottom">
+                <div class="flap-face flap-front">
+                  <p class="flap-date">18 de septiembre de 2027</p>
+                </div>
+                <div class="flap-face flap-back" aria-hidden="true"></div>
+              </div>
+              <span class="wax-seal" aria-hidden="true">
+                <img src="logo-sello-ab.png" alt="">
+              </span>
+            </div>
+          </button>
+          <p class="envelope-hint" aria-hidden="true"><span class="envelope-hint-dot"></span>Toca para abrir la invitación</p>
+        </section>`;
+    }
+
+    function openedInvitationHTML() {
+      return `
+        <section class="invite-open">
+          <div class="deckle-shadow-wrap">
+            <div class="invite-sheet cotton-paper">
+              <div class="inv-head"><p class="inv-head-names">Ana y Borja</p><p class="inv-head-line">Nos hace mucha ilusión que compartáis un día tan especial con nosotros.</p><p class="inv-head-date">Sábado, 18 de septiembre de 2027</p><p class="inv-head-place">Os esperamos en Bodega Laureatus, Saramagoso 13, Meis (Pontevedra).</p></div>
+              <div class="invite-countdown-wrap">
+                <p class="invite-countdown-label">Cuenta atrás</p>
+                ${countdownHTML()}
+              </div>
+              ${invitationScheduleHTML()}
+              <img class="invite-slice watercolor" src="acuarela-bodega.png" alt="Acuarela de Bodega Laureatus">
+              <div class="invite-ask">
+                <p class="invite-ask-title">Confirmar asistencia</p>
+                <div class="pair">
+                  <button type="button" class="btn solid" data-action="asiste" data-value="si">Sí</button>
+                  <button type="button" class="btn line" data-action="asiste" data-value="no">No</button>
                 </div>
               </div>
-            </div>
-            <div class="sea-line" aria-hidden="true"><svg viewBox="0 0 280 16" preserveAspectRatio="none"><path d="M0 10Q20 2 40 10t40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#2C8299" stroke-width="1.6"/><path d="M0 13Q20 7 40 13t40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#DFA844" stroke-width="1.1" opacity=".85"/></svg></div>
-            <div class="cover-copy">
-              <h1>${e(EVENTO.nombres)}</h1>
-              ${countdownHTML()}
-              <div class="lockup">
-                <p class="date">${e(EVENTO.fecha)}</p>
-                <div class="divider" aria-hidden="true">${grapeSprig()}</div>
-                <p class="venue">${e(EVENTO.lugar)}</p>
-              </div>
-              <button type="button" class="btn line planning" data-action="planning">Ver planning</button>
-            </div>
-            <div class="ask">
-              <p>¿Vas a asistir?</p>
-              <div class="pair">
-                <button type="button" class="btn solid" data-action="asiste" data-value="si">Sí</button>
-                <button type="button" class="btn line" data-action="asiste" data-value="no">No</button>
+              <div class="invite-contacts">
+                <div><strong>Ana</strong><a href="tel:+34626676144">626 676 144</a></div>
+                <div class="right"><strong>Borja</strong><a href="tel:+34697160455">697 160 455</a></div>
               </div>
             </div>
           </div>
         </section>`;
+    }
+
+    function coverHTML() {
+      return envelopeState === "open" ? openedInvitationHTML() : envelopeHTML();
     }
 
     function farewellHTML() {
@@ -1363,26 +2100,23 @@
       const first = nombre ? nombre.split(" ")[0] : "";
       const heading = first ? "Gracias, " + first : "Os esperamos";
       const lede = first
-        ? "Tu sitio está reservado. Aquí tienes la información y el horario."
-        : "Ya está todo anotado. Aquí tienes la información y el horario.";
+        ? "Tu sitio está reservado. Aquí tienes el planning de la invitación."
+        : "Ya está todo anotado. Aquí tienes el planning de la invitación.";
       const notes = personalNotes().map((note) => `<p>${e(note)}</p>`).join("");
       return `
         <section class="final screen">
           ${bannerHTML()}
-          <button type="button" class="frame final-frame${IMAGEN_PLANNING ? "" : " is-fallback"}" data-action="planning" aria-label="Ampliar planning">
-            ${IMAGEN_PLANNING ? `<img src="${e(IMAGEN_PLANNING)}" alt="Planning de la boda" data-fallback>` : ""}
-            <span class="fallback"><span class="mono">Planning</span></span>
-          </button>
           <p class="eyebrow">${e(EVENTO.lugar)}</p>
           <h1>${e(heading)}</h1>
           <p class="lede">${e(lede)}</p>
+          <button type="button" class="final-planning-card" data-action="planning" aria-label="Ampliar planning de la invitación">
+            ${planningInvitationHTML()}
+          </button>
           <div class="meta">
             <strong>${e(EVENTO.fechaLarga)}</strong>
             <span>${e(EVENTO.direccion)}</span>
             <a href="${e(EVENTO.maps)}" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
           </div>
-          <p class="eyebrow">Horario</p>
-          ${scheduleBlock()}
           ${notes ? `<div class="notes">${notes}</div>` : ""}
           <p class="sign end">Con cariño, Ana y Borja</p>
         </section>`;
@@ -1774,7 +2508,7 @@
         submissionId: state.submissionId,
         tipo: "si",
         timestamp: new Date().toISOString(),
-        evento: "Ana y Borja · 18 de septiembre de 2027 · Finca Laureatus",
+        evento: "Ana y Borja · 18 de septiembre de 2027 · Bodega Laureatus",
         nombrePrincipal: principal,
         acompanantes: a.acompanantes.map((person) => person.nombre.trim()),
         alojamiento: a.alojamiento ? "Sí" : "No",
@@ -1812,7 +2546,7 @@
         submissionId: state.submissionId,
         tipo: "no",
         timestamp: new Date().toISOString(),
-        evento: "Ana y Borja · 18 de septiembre de 2027 · Finca Laureatus",
+        evento: "Ana y Borja · 18 de septiembre de 2027 · Bodega Laureatus",
         nombre: state.answers.nombreNo.trim(),
         filas: [{
           nombre: state.answers.nombreNo.trim(),
@@ -1895,6 +2629,8 @@
 
     function resetAll() {
       clearTimeout(typingTimer);
+      clearTimeout(openTimer);
+      envelopeState = "closed";
       typing = false;
       sending = false;
       formError = "";
@@ -1915,14 +2651,8 @@
                 <h2 id="dlg-title">Planning</h2>
                 <button type="button" data-dismiss data-initial-focus>Cerrar</button>
               </div>
-              <div class="frame planning-frame${IMAGEN_PLANNING ? "" : " is-fallback"}">
-                ${IMAGEN_PLANNING ? `<img src="${e(IMAGEN_PLANNING)}" alt="Planning de la boda" data-fallback>` : ""}
-                <div class="fallback">
-                  <p class="mono">Brindis a la vista</p>
-                  <p>El planning de la boda aún está en la barrica, pero os dejamos ver los horarios orientativos</p>
-                  ${scheduleBlock()}
-                  <p class="where">${e(EVENTO.direccion)}</p>
-                </div>
+              <div class="frame planning-frame">
+                ${planningInvitationHTML()}
               </div>
             </div>
           </div>`;
@@ -1981,7 +2711,8 @@
       if (!btn || btn.disabled || sending) return;
       const action = btn.getAttribute("data-action");
       const value = btn.getAttribute("data-value");
-      if (action === "planning") openModal("planning");
+      if (action === "open-envelope") openEnvelope();
+      else if (action === "planning") openModal("planning");
       else if (action === "asiste") chooseAttendance(value === "si");
       else if (action === "modo") chooseModo(value);
       else if (action === "remove-companion") removeCompanion(btn.getAttribute("data-id"));
